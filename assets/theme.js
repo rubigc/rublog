@@ -35,6 +35,19 @@ if (toggleBtn) {
   });
 }
 
+if (root.dataset.defaultTheme === "system" && window.matchMedia) {
+  const lightMedia = window.matchMedia("(prefers-color-scheme: light)");
+  lightMedia.addEventListener("change", (event) => {
+    let saved = null;
+    try {
+      saved = localStorage.getItem(STORAGE_KEY);
+    } catch {
+      /* Storage unavailable. */
+    }
+    if (!saved) applyTheme(event.matches ? "light" : "dark", false);
+  });
+}
+
 // Fall back to monogram cleanly if an avatar image fails to load.
 const permanent = portrait?.querySelector("img");
 if (permanent) {
