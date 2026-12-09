@@ -6,6 +6,7 @@ from pathlib import Path
 from shutil import copytree, rmtree
 from string import Template
 from urllib.parse import urlsplit
+import hashlib
 import json
 import re
 
@@ -24,6 +25,10 @@ CONTACT_ICONS = {
 }
 
 BACKDROPS = {"grid", "dots", "hatch", "clean"}
+
+
+def asset_version(rel_path):
+    return hashlib.sha256((ROOT / rel_path).read_bytes()).hexdigest()[:8]
 
 
 def safe_url(value):
@@ -339,6 +344,11 @@ def build():
         fields["journal_rows"] = '<p class="empty-note">No entries yet.</p>'
         fields["archive_rows"] = ""
 
+    fields["v_style"] = asset_version("assets/style.css")
+    fields["v_custom"] = asset_version("assets/custom.css")
+    fields["v_theme"] = asset_version("assets/theme.js")
+    fields["v_github"] = asset_version("assets/github.js")
+
     html = Template((ROOT / "template.html").read_text(encoding="utf-8")).substitute(fields)
     html = "\n".join(line if line.strip() else "" for line in html.splitlines()) + "\n"
 
@@ -348,6 +358,17 @@ def build():
     output.mkdir(exist_ok=True)
     for folder in ("assets", "media"):
         copytree(ROOT / folder, output / folder, dirs_exist_ok=True)
+    (output / "_headers").write_text(
+        "/\n"
+        "  Cache-Control: public, max-age=0, must-revalidate\n"
+        "/index.html\n"
+        "  Cache-Control: public, max-age=0, must-revalidate\n"
+        "/assets/*.css\n"
+        "  Cache-Control: public, max-age=0, must-revalidate\n"
+        "/assets/*.js\n"
+        "  Cache-Control: public, max-age=0, must-revalidate\n",
+        encoding="utf-8",
+    )
     (output / "index.html").write_text(html, encoding="utf-8")
     homepage.write_text(html, encoding="utf-8")
 
