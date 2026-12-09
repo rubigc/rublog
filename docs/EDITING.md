@@ -32,9 +32,10 @@ Start-Process .\index.html
 
 Each build regenerates both `index.html` (for direct local preview) and `dist/` (for hosting).
 
-## Live GitHub `currently` widget
+## Live GitHub avatar & `currently` widget
 
-`assets/github.js` fetches your most recently pushed public repositories and their latest commit messages directly from GitHub's REST API in the visitor's browser (cached for 15 minutes in `localStorage` to stay well under rate limits). Pushing a commit to a public repo updates the widget automatically without rebuilding the site.
+- **Profile picture:** When `"avatar"` in `site.json` is left empty and `"github"` is set, rublog automatically loads your live GitHub profile picture (`https://avatars.githubusercontent.com/<username>?s=460`) — so changing your GitHub avatar updates the site without rebuilding. Uploading an image to `"avatar"` overrides it, and if offline it falls back to your monogram.
+- **`currently` widget:** `assets/github.js` fetches your most recently pushed public repositories and their latest commit messages directly from GitHub's REST API in the visitor's browser (cached for 15 minutes in `localStorage` to stay well under rate limits). Pushing a commit to a public repo updates the widget automatically without rebuilding the site.
 
 - Set `"github"` in `site.json` to your GitHub username (or `""` to hide the widget).
 - Set `"github_limit"` (`1`–`8`) to choose how many repositories to list.

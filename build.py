@@ -213,7 +213,14 @@ def build():
     fields["backdrop"] = backdrop
 
     avatar = safe_url(settings.get("avatar"))
-    fields["avatar_image"] = f'<img src="{avatar}" alt="">' if avatar else ""
+    github_user = (settings.get("github") or "").strip()
+    if not avatar and github_user and re.fullmatch(r"[A-Za-z0-9-]+", github_user):
+        avatar = f"https://avatars.githubusercontent.com/{escape(github_user, quote=True)}?s=460"
+    if avatar:
+        cors = ' crossorigin="anonymous"' if avatar.startswith(("http://", "https://")) else ""
+        fields["avatar_image"] = f'<img src="{avatar}" alt=""{cors}>'
+    else:
+        fields["avatar_image"] = ""
 
     tagline_text = fields.get("tagline", "").strip()
     fields["tagline_html"] = f'<p class="tagline">{tagline_text}</p>' if tagline_text else ""
