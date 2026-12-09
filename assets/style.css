@@ -5,41 +5,151 @@
 }
 
 /* ==========================================================================
-   rublog design tokens — tweak these (or override in assets/custom.css)
+   rublog design tokens — two fixed hand-tuned modes:
+   1. Dark  : Y2K Hardware / Brushed Gunmetal
+   2. Light : Platinum OS & Cobalt
+   Override anything cleanly in assets/custom.css.
    ========================================================================== */
 :root {
-  color-scheme: dark;
-  --theme-hue: 274;
-
-  /* Core cyber-portal palette derived from --theme-hue */
-  --workspace: hsl(var(--theme-hue) 28% 7%);
-  --frame: hsl(var(--theme-hue) 25% 11.5%);
-  --paper: hsl(var(--theme-hue) 22% 9.5%);
-  --surface: hsl(var(--theme-hue) 26% 14.5%);
-  --tint: hsl(var(--theme-hue) 44% 21%);
-  --tint-strong: hsl(var(--theme-hue) 50% 28%);
-
-  --ink: #e8e5f2;
-  --muted: #a69eb8;
-  --link: hsl(var(--theme-hue) 86% 78%);
-  --visited: hsl(calc(var(--theme-hue) - 44) 70% 78%);
-  --highlight: hsl(var(--theme-hue) 74% 93%);
-  --focus: var(--link);
-
-  --edge: hsl(var(--theme-hue) 42% 40%);
-  --edge-bright: hsl(var(--theme-hue) 76% 68%);
-  --rule: hsl(var(--theme-hue) 26% 26%);
-  --glow: hsl(var(--theme-hue) 85% 62% / 0.24);
-  --code-fill: hsl(var(--theme-hue) 24% 13%);
-
-  /* Layout dimensions */
+  /* Shared layout & typography */
   --page-width: 980px;
   --sidebar-width: 268px;
   --gap: 14px;
-
-  /* Typography */
   --font-pixel: "Notebook Pixels", Consolas, monospace;
   --font-body: Consolas, "Lucida Console", "Courier New", monospace;
+}
+
+/* DARK MODE — Y2K Hardware / Brushed Gunmetal */
+:root,
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --workspace: #14171d;
+  --grid-line: rgba(210, 222, 240, 0.05);
+  --frame: #252a33;
+  --frame-border: #788498;
+  --masthead-bg: linear-gradient(180deg, #333a47, #232832);
+  --nav-bg: #2b313d;
+
+  --paper: #13161c;
+  --surface: #1c2028;
+  --inset-bg: #1a1f27;
+  --avatar-bg: linear-gradient(145deg, #394254, #181c24);
+
+  --bar-primary-bg: linear-gradient(180deg, #3b4456, #282f3c);
+  --bar-primary-ink: #f3f6fc;
+  --bar-primary-stripe: 4px solid #4c8dff;
+  --bar-primary-hi: rgba(255, 255, 255, 0.2);
+
+  --bar-secondary-bg: linear-gradient(180deg, #323845, #252a34);
+  --bar-secondary-ink: #d4dce9;
+
+  --bevel-hi: rgba(255, 255, 255, 0.18);
+  --bevel-lo: rgba(0, 0, 0, 0.52);
+  --win-hi: rgba(0, 0, 0, 0.32);
+
+  --heading: #f4f7fc;
+  --title-shadow: 2px 2px 0 #101318;
+  --ink: #dfe5f0;
+  --muted: #96a0b3;
+  --link: #7cb2ff;
+  --link-hover: #b6d4ff;
+  --visited: #b5a6ff;
+  --accent: #4c8dff;
+  --focus: #7cb2ff;
+
+  --edge: #5d677a;
+  --edge-bright: #7cb2ff;
+  --rule: #2d3442;
+  --code-fill: #1b2029;
+
+  --ctrl-bg: #343b48;
+  --ctrl-hover: #424b5c;
+  --ctrl-border: #6f7b90;
+  --ctrl-ink: #e6ecf7;
+
+  --tab-active-bg: #141820;
+  --tab-active-border: #4c8dff;
+  --tab-active-ink: #94c3ff;
+
+  --tag-bg: #1d273b;
+  --tag-border: #4c8dff;
+  --tag-ink: #a6cbff;
+
+  --btn-bg: #26344f;
+  --btn-hover: #30456b;
+  --btn-border: #5588e6;
+  --btn-ink: #edf4ff;
+
+  --frame-shadow: rgba(0, 0, 0, 0.5);
+  --win-shadow: rgba(0, 0, 0, 0.56);
+  --backdrop-dim: rgba(8, 10, 14, 0.76);
+  --toggle-dot: #f5d66b;
+}
+
+/* LIGHT MODE — Platinum OS & Cobalt */
+html[data-theme="light"] {
+  color-scheme: light;
+  --workspace: #dde1e8;
+  --grid-line: rgba(40, 52, 72, 0.08);
+  --frame: #eceff3;
+  --frame-border: #6d7788;
+  --masthead-bg: linear-gradient(180deg, #f7f8fb, #e4e8f0);
+  --nav-bg: #e2e6ed;
+
+  --paper: #ffffff;
+  --surface: #f4f6f9;
+  --inset-bg: #f1f4f8;
+  --avatar-bg: linear-gradient(145deg, #d7dde8, #f2f4f8);
+
+  --bar-primary-bg: linear-gradient(90deg, #1b49c4, #3367e8);
+  --bar-primary-ink: #ffffff;
+  --bar-primary-stripe: 0px solid transparent;
+  --bar-primary-hi: rgba(255, 255, 255, 0.28);
+
+  --bar-secondary-bg: linear-gradient(180deg, #dee3eb, #cfd6e1);
+  --bar-secondary-ink: #1d2430;
+
+  --bevel-hi: rgba(255, 255, 255, 0.88);
+  --bevel-lo: rgba(30, 40, 60, 0.22);
+  --win-hi: rgba(255, 255, 255, 0.92);
+
+  --heading: #11151c;
+  --title-shadow: 1px 1px 0 #ffffff;
+  --ink: #1c212b;
+  --muted: #586274;
+  --link: #1945bd;
+  --link-hover: #0f2f8a;
+  --visited: #5935ab;
+  --accent: #1e4ed8;
+  --focus: #1e4ed8;
+
+  --edge: #7b8597;
+  --edge-bright: #1e4ed8;
+  --rule: #cfd5e0;
+  --code-fill: #f0f3f7;
+
+  --ctrl-bg: #e7ebf1;
+  --ctrl-hover: #d8dee8;
+  --ctrl-border: #6c7688;
+  --ctrl-ink: #1f2633;
+
+  --tab-active-bg: #1d4ed8;
+  --tab-active-border: #1438a0;
+  --tab-active-ink: #ffffff;
+
+  --tag-bg: #e9f0ff;
+  --tag-border: #8aa8f2;
+  --tag-ink: #1940b0;
+
+  --btn-bg: #1d4ed8;
+  --btn-hover: #173fb3;
+  --btn-border: #12338f;
+  --btn-ink: #ffffff;
+
+  --frame-shadow: rgba(15, 22, 38, 0.14);
+  --win-shadow: rgba(25, 35, 55, 0.16);
+  --backdrop-dim: rgba(18, 24, 38, 0.56);
+  --toggle-dot: #1e4ed8;
 }
 
 *, *::before, *::after {
@@ -54,44 +164,14 @@ body {
   margin: 0;
   min-height: 100vh;
   background-color: var(--workspace);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-attachment: fixed;
   color: var(--ink);
   font: 13.5px/1.55 var(--font-body);
   padding: 20px 14px 32px;
-}
-
-/* Selectable retro cybercore backdrops (no CRT scanlines) */
-html[data-backdrop="grid"] body {
-  background-image:
-    linear-gradient(to right, hsl(var(--theme-hue) 55% 65% / 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, hsl(var(--theme-hue) 55% 65% / 0.08) 1px, transparent 1px),
-    radial-gradient(circle at 18% 0%, hsl(var(--theme-hue) 62% 32% / 0.34), transparent 52%),
-    radial-gradient(circle at 86% 100%, hsl(calc(var(--theme-hue) + 36) 52% 24% / 0.28), transparent 50%);
-  background-size: 24px 24px, 24px 24px, cover, cover;
-  background-attachment: fixed;
-}
-
-html[data-backdrop="dots"] body {
-  background-image:
-    radial-gradient(hsl(var(--theme-hue) 60% 70% / 0.18) 1px, transparent 1.2px),
-    linear-gradient(145deg, hsl(var(--theme-hue) 42% 18% / 0.55), transparent 58%);
-  background-size: 12px 12px, cover;
-  background-attachment: fixed;
-}
-
-html[data-backdrop="hatch"] body {
-  background-image:
-    repeating-linear-gradient(
-      -45deg,
-      hsl(var(--theme-hue) 48% 58% / 0.06) 0 1px,
-      transparent 1px 10px
-    ),
-    radial-gradient(circle at 50% 0%, hsl(var(--theme-hue) 55% 26% / 0.34), transparent 60%);
-  background-attachment: fixed;
-}
-
-html[data-backdrop="clean"] body {
-  background-image: radial-gradient(circle at 50% 0%, hsl(var(--theme-hue) 42% 18% / 0.45), transparent 65%);
-  background-attachment: fixed;
 }
 
 a {
@@ -104,7 +184,7 @@ a:visited {
 }
 
 a:hover {
-  color: var(--highlight);
+  color: var(--link-hover);
   text-decoration: none;
 }
 
@@ -117,7 +197,7 @@ code {
   padding: 1px 5px;
   border: 1px solid var(--rule);
   background: var(--code-fill);
-  color: var(--highlight);
+  color: var(--heading);
   font: 12.5px/1.4 var(--font-body);
 }
 
@@ -130,7 +210,7 @@ code {
   padding: 6px 10px;
   border: 1px solid var(--edge-bright);
   background: var(--frame);
-  color: var(--highlight);
+  color: var(--heading);
   transform: translateY(-200%);
 }
 
@@ -143,31 +223,25 @@ code {
 }
 
 /* ==========================================================================
-   Outer Y2K Portal Frame
+   Outer Retro OS / Hardware Portal Chassis
    ========================================================================== */
 .site-frame {
   max-width: var(--page-width);
   margin: 0 auto;
-  border: 2px solid var(--edge);
-  outline: 1px solid hsl(var(--theme-hue) 60% 72% / 0.18);
-  background: hsl(var(--theme-hue) 24% 8.5% / 0.92);
+  border: 2px solid var(--frame-border);
+  background: var(--frame);
   box-shadow:
-    0 0 0 1px #000a,
-    0 0 28px var(--glow),
-    0 14px 34px #0008;
+    inset 1px 1px 0 var(--bevel-hi),
+    inset -1px -1px 0 var(--bevel-lo),
+    0 12px 30px var(--frame-shadow);
 }
 
 /* Masthead banner */
 .masthead {
-  padding: 18px 20px 16px;
-  background:
-    linear-gradient(115deg, hsl(var(--theme-hue) 50% 24% / 0.58), transparent 62%),
-    repeating-linear-gradient(
-      90deg,
-      hsl(var(--theme-hue) 55% 65% / 0.05) 0 1px,
-      transparent 1px 18px
-    ),
-    var(--frame);
+  padding: 18px 20px 15px;
+  background: var(--masthead-bg);
+  border-bottom: 1px solid var(--edge);
+  box-shadow: inset 0 1px 0 var(--bevel-hi);
 }
 
 .masthead h1 {
@@ -177,20 +251,17 @@ code {
 }
 
 .masthead h1 a {
-  color: var(--highlight);
+  color: var(--heading);
   text-decoration: none;
-  text-shadow:
-    2px 2px 0 var(--tint-strong),
-    4px 4px 0 #000a,
-    0 0 14px var(--glow);
+  text-shadow: var(--title-shadow);
+}
+
+.masthead h1 a:visited {
+  color: var(--heading);
 }
 
 .masthead h1 a:hover {
-  color: #fff;
-  text-shadow:
-    2px 2px 0 var(--edge),
-    4px 4px 0 #000c,
-    0 0 18px var(--edge-bright);
+  color: var(--accent);
 }
 
 .tagline {
@@ -207,9 +278,9 @@ code {
   align-items: center;
   gap: 8px;
   padding: 6px 12px;
-  border-block: 1px solid var(--edge);
-  background: linear-gradient(180deg, var(--surface), var(--frame));
-  box-shadow: inset 0 1px 0 hsl(var(--theme-hue) 60% 75% / 0.14);
+  border-bottom: 1px solid var(--edge);
+  background: var(--nav-bg);
+  box-shadow: inset 0 1px 0 var(--bevel-hi);
   font-family: var(--font-pixel);
   font-size: 15px;
 }
@@ -223,108 +294,43 @@ code {
   list-style: none;
 }
 
-.site-nav ul a {
-  display: inline-block;
-  padding: 3px 12px;
-  border: 1px solid var(--rule);
-  background: var(--paper);
-  color: var(--link);
-  text-decoration: none;
-  box-shadow: inset 1px 1px 0 hsl(var(--theme-hue) 50% 70% / 0.12);
-}
-
-.site-nav ul a:hover {
-  border-color: var(--edge-bright);
-  background: var(--tint);
-  color: var(--highlight);
-}
-
-/* Theme Customizer Dropdown */
-.theme-menu {
-  position: relative;
-}
-
-.theme-menu summary {
-  cursor: pointer;
-  list-style: none;
-  padding: 3px 11px;
-  border: 1px solid var(--edge);
-  background: var(--tint);
-  color: var(--highlight);
-  box-shadow: inset 1px 1px 0 hsl(var(--theme-hue) 70% 80% / 0.22);
-}
-
-.theme-menu summary::-webkit-details-marker {
-  display: none;
-}
-
-.theme-menu summary::before {
-  content: "+ ";
-  color: var(--link);
-}
-
-.theme-menu[open] summary::before {
-  content: "- ";
-}
-
-.theme-menu summary:hover {
-  border-color: var(--edge-bright);
-  background: var(--tint-strong);
-}
-
-.theme-options {
-  position: absolute;
-  z-index: 10;
-  right: 0;
-  top: calc(100% + 6px);
-  width: 210px;
-  padding: 12px;
-  display: grid;
+.site-nav ul a,
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
   gap: 7px;
-  background: var(--frame);
-  border: 2px solid var(--edge);
-  box-shadow: 0 8px 22px #000b, 0 0 14px var(--glow);
-  font-family: var(--font-body);
-  font-size: 12px;
-}
-
-.theme-options label {
-  color: var(--muted);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.theme-options select,
-.theme-options button {
-  width: 100%;
-  padding: 5px 7px;
-  border: 1px solid var(--edge);
-  background: var(--paper);
-  color: var(--ink);
+  padding: 3px 12px;
+  border: 1px solid var(--ctrl-border);
+  background: var(--ctrl-bg);
+  color: var(--ctrl-ink);
   font: inherit;
+  text-decoration: none;
   cursor: pointer;
+  box-shadow:
+    inset 1px 1px 0 var(--bevel-hi),
+    inset -1px -1px 0 var(--bevel-lo);
 }
 
-.theme-options button:hover,
-.theme-options select:hover {
+.site-nav ul a:visited {
+  color: var(--ctrl-ink);
+}
+
+.site-nav ul a:hover,
+.theme-toggle:hover {
   border-color: var(--edge-bright);
-  background: var(--surface);
+  background: var(--ctrl-hover);
+  color: var(--heading);
 }
 
-.theme-options .btn-subtle {
-  border-style: dashed;
-  color: var(--muted);
-}
-
-.theme-status {
-  margin: 0;
-  color: var(--link);
-  font-size: 11px;
-}
-
-.theme-status:empty {
+.theme-toggle[hidden] {
   display: none;
+}
+
+.theme-toggle-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--toggle-dot);
+  border: 1px solid var(--ctrl-border);
 }
 
 /* Fragment-based SPA routing with pure CSS */
@@ -343,10 +349,10 @@ code {
 
   body:not(:has(#projects:target)) .nav-journal,
   body:has(#projects:target) .nav-projects {
-    border-color: var(--edge-bright);
-    background: linear-gradient(180deg, var(--tint-strong), var(--tint));
-    color: var(--highlight);
-    box-shadow: inset 1px 1px 0 hsl(var(--theme-hue) 70% 85% / 0.3), 0 0 10px var(--glow);
+    border-color: var(--tab-active-border);
+    background: var(--tab-active-bg);
+    color: var(--tab-active-ink);
+    box-shadow: inset 1px 1px 0 var(--bar-primary-hi);
   }
 }
 
@@ -386,7 +392,7 @@ main {
 }
 
 /* ==========================================================================
-   Retro Y2K Window Component
+   Retro OS Window Component (Primary focused vs Sidebar utility chrome)
    ========================================================================== */
 .window {
   min-width: 0;
@@ -394,8 +400,8 @@ main {
   border: 1px solid var(--edge);
   background: var(--paper);
   box-shadow:
-    inset 0 0 0 1px hsl(var(--theme-hue) 40% 60% / 0.08),
-    3px 3px 0 hsl(var(--theme-hue) 35% 4% / 0.85);
+    inset 1px 1px 0 var(--win-hi),
+    3px 3px 0 var(--win-shadow);
 }
 
 .window-bar {
@@ -403,10 +409,20 @@ main {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 4px 8px;
+  padding: 5px 9px;
   border-bottom: 1px solid var(--edge);
-  background: linear-gradient(90deg, var(--tint-strong), var(--frame));
-  box-shadow: inset 0 1px 0 hsl(var(--theme-hue) 70% 82% / 0.22);
+  background: var(--bar-secondary-bg);
+  color: var(--bar-secondary-ink);
+  box-shadow: inset 0 1px 0 var(--bevel-hi);
+}
+
+/* Primary/focused windows (main column + pop-out modals) */
+main .window > .window-bar,
+dialog.project-modal > .window-bar {
+  background: var(--bar-primary-bg);
+  color: var(--bar-primary-ink);
+  border-left: var(--bar-primary-stripe);
+  box-shadow: inset 0 1px 0 var(--bar-primary-hi);
 }
 
 .window-title {
@@ -414,7 +430,7 @@ main {
   align-items: center;
   gap: 7px;
   margin: 0;
-  color: var(--highlight);
+  color: inherit;
   font: 14px/1.3 var(--font-pixel);
   letter-spacing: 0.02em;
   overflow-wrap: anywhere;
@@ -425,7 +441,8 @@ main {
   width: 9px;
   height: 9px;
   flex: 0 0 auto;
-  background: var(--link);
+  background: currentColor;
+  opacity: 0.85;
   clip-path: polygon(40% 0, 60% 0, 60% 35%, 100% 35%, 100% 65%, 60% 65%, 60% 100%, 40% 100%, 40% 65%, 0 65%, 0 35%, 40% 35%);
 }
 
@@ -435,10 +452,11 @@ main {
   gap: 8px;
 }
 
-.jump-link {
+.jump-link,
+.jump-link:visited {
   font-family: var(--font-body);
   font-size: 11px;
-  color: var(--highlight);
+  color: inherit;
 }
 
 .window-controls {
@@ -452,15 +470,15 @@ main {
   place-items: center;
   width: 15px;
   height: 14px;
-  border: 1px solid var(--edge);
-  background: var(--surface);
-  color: var(--muted);
+  border: 1px solid var(--ctrl-border);
+  background: var(--ctrl-bg);
+  color: var(--ctrl-ink);
   font: 10px/1 var(--font-body);
-  box-shadow: inset 1px 1px 0 hsl(var(--theme-hue) 50% 80% / 0.16);
+  box-shadow: inset 1px 1px 0 var(--bevel-hi);
 }
 
 .window-body {
-  padding: 12px 14px;
+  padding: 13px 15px;
 }
 
 /* ==========================================================================
@@ -477,14 +495,12 @@ main {
   place-items: center;
   width: 100%;
   aspect-ratio: 1;
-  border: 3px double var(--edge-bright);
-  background:
-    radial-gradient(circle at 30% 25%, hsl(var(--theme-hue) 60% 42% / 0.45), transparent 60%),
-    linear-gradient(145deg, var(--tint-strong), var(--frame));
-  color: var(--highlight);
+  border: 2px solid var(--edge);
+  background: var(--avatar-bg);
+  color: var(--heading);
   font: 84px/1 var(--font-pixel);
-  text-shadow: 3px 3px 0 #0009, 0 0 14px var(--glow);
-  box-shadow: inset 0 0 18px #0006, 0 0 12px var(--glow);
+  text-shadow: var(--title-shadow);
+  box-shadow: inset 1px 1px 0 var(--bevel-hi);
   overflow: hidden;
 }
 
@@ -506,9 +522,8 @@ main {
 
 .profile h2 {
   margin: 0;
-  color: var(--highlight);
+  color: var(--heading);
   font: 22px/1.15 var(--font-pixel);
-  text-shadow: 2px 2px 0 var(--tint);
 }
 
 .profile-handle {
@@ -530,18 +545,18 @@ main {
   margin: 0;
   padding: 5px 8px;
   border: 1px solid var(--rule);
-  background: var(--frame);
+  background: var(--inset-bg);
   color: var(--muted);
   font-size: 12px;
 }
 
 .discord-contact svg {
-  color: var(--link);
+  color: var(--accent);
   flex: 0 0 auto;
 }
 
 .discord-contact strong {
-  color: var(--highlight);
+  color: var(--heading);
   user-select: all;
 }
 
@@ -583,9 +598,13 @@ main {
 .github-item-head a {
   font-family: var(--font-pixel);
   font-size: 13px;
-  color: var(--highlight);
+  color: var(--heading);
   text-decoration: none;
   overflow-wrap: anywhere;
+}
+
+.github-item-head a:visited {
+  color: var(--heading);
 }
 
 .github-item-head a:hover {
@@ -638,25 +657,31 @@ main {
   align-items: center;
   gap: 6px;
   padding: 5px 7px;
-  border: 1px solid var(--rule);
-  background: var(--frame);
-  color: var(--link);
+  border: 1px solid var(--ctrl-border);
+  background: var(--ctrl-bg);
+  color: var(--ctrl-ink);
   font-size: 11.5px;
   text-decoration: none;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  box-shadow: inset 1px 1px 0 var(--bevel-hi);
+}
+
+.contact-grid a:visited {
+  color: var(--ctrl-ink);
 }
 
 .contact-grid a:hover {
   border-color: var(--edge-bright);
-  background: var(--tint);
-  color: var(--highlight);
+  background: var(--ctrl-hover);
+  color: var(--heading);
 }
 
 .contact-grid svg {
   width: 13px;
   height: 13px;
+  color: var(--accent);
   flex: 0 0 auto;
 }
 
@@ -667,7 +692,7 @@ main {
 
 .archive h3 {
   margin: 0 0 4px;
-  color: var(--link);
+  color: var(--accent);
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -698,15 +723,12 @@ main {
 .bulletin-body {
   display: grid;
   gap: 10px;
-  background:
-    linear-gradient(90deg, hsl(var(--theme-hue) 50% 24% / 0.22), transparent 55%),
-    var(--paper);
 }
 
 .bulletin-body p {
   margin: 0;
-  padding-left: 10px;
-  border-left: 3px solid var(--edge-bright);
+  padding-left: 11px;
+  border-left: 3px solid var(--accent);
   color: var(--ink);
   white-space: pre-line;
 }
@@ -721,9 +743,9 @@ main {
 .mini-tag {
   display: inline-block;
   padding: 1px 7px;
-  border: 1px solid var(--edge);
-  background: var(--frame);
-  color: var(--link);
+  border: 1px solid var(--tag-border);
+  background: var(--tag-bg);
+  color: var(--tag-ink);
   font-size: 11px;
 }
 
@@ -733,7 +755,7 @@ main {
   font-size: 12.5px;
 }
 
-/* Journal & Project rows */
+/* Journal rows */
 .entry-row {
   display: flex;
   align-items: flex-start;
@@ -750,7 +772,7 @@ main {
 }
 
 .entry-row + .entry-row {
-  border-top: 1px dotted var(--edge);
+  border-top: 1px dotted var(--rule);
 }
 
 .entry-copy {
@@ -758,22 +780,9 @@ main {
   flex: 1 1 auto;
 }
 
-.entry-title-line {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
 .entry-row h3 {
   margin: 0;
   font: 17px/1.35 var(--font-pixel);
-  overflow-wrap: anywhere;
-}
-
-.entry-row h4 {
-  margin: 0;
-  font: 15.5px/1.35 var(--font-pixel);
   overflow-wrap: anywhere;
 }
 
@@ -793,12 +802,12 @@ main {
 .entry-thumb {
   display: block;
   flex: 0 0 auto;
-  width: clamp(76px, 18vw, 148px);
+  width: clamp(82px, 18vw, 152px);
   height: auto;
   aspect-ratio: 3 / 2;
   padding: 2px;
   border: 1px solid var(--edge);
-  background: var(--frame);
+  background: var(--surface);
   object-fit: cover;
   object-position: top;
 }
@@ -816,25 +825,20 @@ main {
   width: 100%;
   padding: 0;
   border: 1px solid var(--edge);
-  background: var(--frame);
+  background: var(--surface);
   color: var(--ink);
   font: inherit;
   text-align: left;
   cursor: pointer;
   box-shadow:
-    inset 1px 1px 0 hsl(var(--theme-hue) 60% 78% / 0.12),
-    2px 2px 0 #0008;
-  transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+    inset 1px 1px 0 var(--bevel-hi),
+    2px 2px 0 var(--win-shadow);
+  transition: transform 0.12s ease, border-color 0.12s ease;
 }
 
 .project-card:hover {
   transform: translateY(-2px);
   border-color: var(--edge-bright);
-  background: var(--surface);
-  box-shadow:
-    inset 1px 1px 0 hsl(var(--theme-hue) 70% 85% / 0.2),
-    0 0 14px var(--glow),
-    2px 4px 0 #000a;
 }
 
 .project-card-thumb {
@@ -863,7 +867,7 @@ main {
 
 .project-card-head h3 {
   margin: 0;
-  color: var(--highlight);
+  color: var(--heading);
   font: 17px/1.25 var(--font-pixel);
   overflow-wrap: anywhere;
 }
@@ -889,7 +893,7 @@ main {
 }
 
 .project-card:hover .project-card-more {
-  color: var(--highlight);
+  color: var(--link-hover);
 }
 
 /* Pop-out project modal window */
@@ -898,13 +902,12 @@ dialog.project-modal {
   margin: auto;
   width: min(680px, calc(100vw - 24px));
   max-height: min(84vh, 760px);
-  border: 2px solid var(--edge-bright);
+  border: 2px solid var(--frame-border);
   background: var(--paper);
   color: var(--ink);
   box-shadow:
-    0 0 0 1px #000c,
-    0 0 32px var(--glow),
-    0 18px 46px #000b;
+    inset 1px 1px 0 var(--bevel-hi),
+    0 18px 46px var(--frame-shadow);
   overflow: hidden;
 }
 
@@ -915,8 +918,8 @@ dialog.project-modal[open] {
 }
 
 dialog.project-modal::backdrop {
-  background: hsl(var(--theme-hue) 35% 4% / 0.76);
-  backdrop-filter: blur(3px);
+  background: var(--backdrop-dim);
+  backdrop-filter: blur(2px);
 }
 
 @keyframes modal-pop {
@@ -936,18 +939,18 @@ dialog.project-modal::backdrop {
   width: 20px;
   height: 18px;
   padding: 0;
-  border: 1px solid var(--edge);
-  background: var(--surface);
-  color: var(--highlight);
+  border: 1px solid var(--ctrl-border);
+  background: var(--ctrl-bg);
+  color: var(--ctrl-ink);
   font: 13px/1 var(--font-body);
   cursor: pointer;
-  box-shadow: inset 1px 1px 0 hsl(var(--theme-hue) 60% 85% / 0.18);
+  box-shadow: inset 1px 1px 0 var(--bevel-hi);
 }
 
 .window-close:hover {
   border-color: var(--edge-bright);
-  background: var(--tint-strong);
-  color: #fff;
+  background: var(--ctrl-hover);
+  color: var(--heading);
 }
 
 .project-modal-body {
@@ -975,29 +978,29 @@ dialog.project-modal::backdrop {
 
 .project-modal-header h2 {
   margin: 0;
-  color: var(--highlight);
+  color: var(--heading);
   font: 26px/1.15 var(--font-pixel);
 }
 
 .project-ext-link {
   display: inline-block;
   padding: 3px 10px;
-  border: 1px solid var(--edge);
-  background: var(--tint);
-  color: var(--highlight);
+  border: 1px solid var(--btn-border);
+  background: var(--btn-bg);
+  color: var(--btn-ink);
   font-family: var(--font-pixel);
   font-size: 13px;
   text-decoration: none;
+  box-shadow: inset 1px 1px 0 var(--bar-primary-hi);
 }
 
 .project-ext-link:visited {
-  color: var(--highlight);
+  color: var(--btn-ink);
 }
 
 .project-ext-link:hover {
-  border-color: var(--edge-bright);
-  background: var(--tint-strong);
-  color: #fff;
+  background: var(--btn-hover);
+  color: var(--btn-ink);
 }
 
 .project-modal-thumb {
@@ -1008,7 +1011,7 @@ dialog.project-modal::backdrop {
   margin-bottom: 14px;
   padding: 2px;
   border: 1px solid var(--edge);
-  background: var(--frame);
+  background: var(--surface);
 }
 
 /* Post reader view */
@@ -1022,24 +1025,42 @@ dialog.project-modal::backdrop {
 .post-body {
   padding: 0 0 6px;
   overflow-wrap: anywhere;
-  font-size: 14.5px;
+  font-size: 14px;
   line-height: 1.65;
 }
 
-.post-body h2 {
+.post-body > h2:first-child {
   margin: 0;
-  color: var(--highlight);
+  color: var(--heading);
   font: 26px/1.2 var(--font-pixel);
 }
 
+.post-body h1 {
+  margin: 20px 0 8px;
+  color: var(--heading);
+  font: 21px/1.25 var(--font-pixel);
+}
+
+.post-body h2:not(:first-child) {
+  margin: 22px 0 7px;
+  color: var(--accent);
+  font: 18px/1.3 var(--font-pixel);
+}
+
 .post-body h3 {
-  margin: 22px 0 6px;
-  color: var(--link);
-  font: 17px/1.3 var(--font-pixel);
+  margin: 18px 0 5px;
+  color: var(--heading);
+  font: 15.5px/1.35 var(--font-pixel);
 }
 
 .post-body p {
   margin: 0 0 12px;
+}
+
+.post-body hr {
+  border: 0;
+  border-top: 1px dashed var(--rule);
+  margin: 18px 0;
 }
 
 .post-body .entry-meta {
@@ -1049,8 +1070,8 @@ dialog.project-modal::backdrop {
 .post-body blockquote {
   margin: 12px 0;
   padding: 8px 12px;
-  border-left: 3px solid var(--edge-bright);
-  background: var(--frame);
+  border-left: 3px solid var(--accent);
+  background: var(--inset-bg);
   color: var(--muted);
 }
 
@@ -1059,7 +1080,7 @@ dialog.project-modal::backdrop {
   height: auto;
   border: 1px solid var(--edge);
   padding: 2px;
-  background: var(--frame);
+  background: var(--surface);
 }
 
 .post-body figure {
@@ -1068,7 +1089,7 @@ dialog.project-modal::backdrop {
   margin: 14px 0;
   padding: 4px;
   border: 1px solid var(--edge);
-  background: var(--frame);
+  background: var(--surface);
 }
 
 .post-body figure img {
@@ -1113,8 +1134,8 @@ dialog.project-modal::backdrop {
 }
 
 .post-body th {
-  background: var(--tint);
-  color: var(--highlight);
+  background: var(--surface);
+  color: var(--heading);
 }
 
 /* ==========================================================================
@@ -1128,7 +1149,7 @@ dialog.project-modal::backdrop {
   gap: 6px 12px;
   padding: 8px 16px;
   border-top: 1px solid var(--edge);
-  background: linear-gradient(90deg, var(--frame), var(--paper));
+  background: var(--nav-bg);
   color: var(--muted);
   font-size: 11.5px;
 }

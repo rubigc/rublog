@@ -1,19 +1,35 @@
 <!doctype html>
-<html lang="en" data-default-hue="274" data-default-backdrop="grid" data-backdrop="grid" style="--theme-hue: 274">
+<html lang="en" data-default-theme="dark" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>rublog</title>
-  <link rel="stylesheet" href="assets/style.css?v=861f9533">
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const fallback = root.dataset.defaultTheme || "dark";
+      let saved = null;
+      try { saved = localStorage.getItem("rublog-theme-mode"); } catch {}
+      const mode = saved === "light" || saved === "dark"
+        ? saved
+        : fallback === "system"
+          ? (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")
+          : fallback;
+      root.dataset.theme = mode;
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/style.css?v=607c59d1">
   <link rel="stylesheet" href="assets/custom.css?v=fa3564ec">
-  <script src="assets/theme.js?v=178ed432" defer></script>
+  <script src="assets/theme.js?v=af0ba861" defer></script>
   <script src="assets/github.js?v=be1b6b8b" defer></script>
   <style>body:has([id="journal"]:target) .skip-link[href="#journal"] { display: block; }
-body:has([id="projects"]:target) .skip-link[href="#projects"] { display: block; }</style>
+body:has([id="projects"]:target) .skip-link[href="#projects"] { display: block; }
+body:has([id="2026-12-09-opening-of-the-blog"]:target) .skip-link[href="#2026-12-09-opening-of-the-blog"] { display: block; }</style>
 </head>
 <body>
   <a class="skip-link" href="#journal">Skip to content</a>
 <a class="skip-link" href="#projects">Skip to content</a>
+<a class="skip-link" href="#2026-12-09-opening-of-the-blog">Skip to content</a>
 
   <div class="site-frame">
     <header class="site-header">
@@ -28,34 +44,10 @@ body:has([id="projects"]:target) .skip-link[href="#projects"] { display: block; 
           <li><a class="nav-projects" href="#projects">Projects</a></li>
         </ul>
 
-        <details class="theme-menu" hidden>
-          <summary>Customize</summary>
-          <div class="theme-options">
-            <label for="theme-color">Accent color</label>
-            <select id="theme-color">
-              <option value="avatar">From avatar</option>
-              <option value="274">Ultraviolet</option>
-              <option value="194">Cyber Ice</option>
-              <option value="104">Acid Green</option>
-              <option value="326">Hyper Pink</option>
-              <option value="38">Amber</option>
-              <option value="214">Y2K Chrome</option>
-            </select>
-
-            <label for="theme-backdrop">Backdrop</label>
-            <select id="theme-backdrop">
-              <option value="grid">Cyber grid</option>
-              <option value="dots">Pixel dots</option>
-              <option value="hatch">Diagonal hatch</option>
-              <option value="clean">Solid dark</option>
-            </select>
-
-            <button type="button" id="try-avatar">Try an avatar&hellip;</button>
-            <input type="file" id="avatar-file" accept="image/*" hidden>
-            <button type="button" id="reset-theme" class="btn-subtle">Reset defaults</button>
-            <p class="theme-status" role="status"></p>
-          </div>
-        </details>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch color theme" hidden>
+          <span class="theme-toggle-dot" aria-hidden="true"></span>
+          <span class="theme-toggle-label">Light</span>
+        </button>
       </nav>
     </header>
 
@@ -83,13 +75,13 @@ body:has([id="projects"]:target) .skip-link[href="#projects"] { display: block; 
         <section class="window sidebar-window github-window" data-github-user="rubigc" data-github-limit="4" aria-labelledby="currently-heading"><div class="window-bar"><span class="window-title" id="currently-heading">currently</span><span class="window-controls" aria-hidden="true"><span>_</span><span>&times;</span></span></div><div class="window-body github-body"><div class="github-feed" aria-live="polite"><p class="github-state">loading github activity&hellip;</p></div><p class="github-more"><a href="https://github.com/rubigc" target="_blank" rel="noopener noreferrer">github.com/rubigc &raquo;</a></p></div></section>
         <section class="window sidebar-window" aria-labelledby="contact-heading"><div class="window-bar"><span class="window-title" id="contact-heading">links</span><span class="window-controls" aria-hidden="true"><span>_</span><span>&times;</span></span></div><ul class="contact-grid"><li><a href="https://github.com/rubigc" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4 1 8l4 4M11 4l4 4-4 4M9 2 7 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg><span>GitHub</span></a></li><li><a href="#journal"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h10v12H3zM5 5h6M5 8h6M5 11h4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Journal</span></a></li><li><a href="#projects"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h4l2 2h6v8H2z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Projects</span></a></li></ul></section>
 
-        <section hidden class="window sidebar-window archive" id="archive" tabindex="-1" aria-labelledby="archive-heading">
+        <section  class="window sidebar-window archive" id="archive" tabindex="-1" aria-labelledby="archive-heading">
           <div class="window-bar">
             <span class="window-title" id="archive-heading">Archive</span>
             <span class="window-controls" aria-hidden="true"><span>_</span><span>&times;</span></span>
           </div>
           <div class="window-body archive-body">
-
+            <h3>December 2026</h3><ul><li><time datetime="2026-12-09">09</time> <a href="#2026-12-09-opening-of-the-blog">Blog Opening</a></li></ul>
           </div>
         </section>
       </aside>
@@ -104,17 +96,40 @@ Outside of programming i have lots of different hobbies like all sorts of gaming
             <div class="window-bar">
               <span class="window-title" id="journal-heading"><span class="px-dot" aria-hidden="true"></span>Latest entries</span>
               <span class="window-bar-right">
-
+                <a class="jump-link" href="#archive">Archive</a>
                 <span class="window-controls" aria-hidden="true"><span>_</span><span>&#9633;</span><span>&times;</span></span>
               </span>
             </div>
             <div class="window-body">
-              <p class="empty-note">No entries yet.</p>
+              <article class="entry-row"><img class="entry-thumb" src="media/Screenshot 2026-12-09 170919.png" alt=""><div class="entry-copy"><h3><a href="#2026-12-09-opening-of-the-blog">Opening of the blog</a></h3><p class="entry-meta"><time datetime="2026-12-09">2026-12-09</time> <span class="mini-tag">blog</span></p><p>Welcome to my Blog! In this i talk about what the goal of this project is and what to expect.</p></div></article>
             </div>
           </div>
         </section>
 
-
+        <article class="preview-view window post-window" id="2026-12-09-opening-of-the-blog" tabindex="-1" aria-labelledby="heading.2026-12-09-opening-of-the-blog"><div class="window-bar"><span class="window-title"><span class="px-dot" aria-hidden="true"></span>posts/2026-12-09-opening-of-the-blog.md</span><span class="window-controls" aria-hidden="true"><span>_</span><span>&#9633;</span><span>&times;</span></span></div><div class="window-body"><p class="post-back"><a href="#journal">&laquo; Back to Journal</a></p><div class="post-body"><h2 id="heading.2026-12-09-opening-of-the-blog">Opening of the blog</h2><p class="entry-meta"><time datetime="2026-12-09">2026-12-09</time> <span class="mini-tag">blog</span></p><h1>Welcome to Rublog!</h1>
+<p>Hi! This is my first blog entry. I thought I'd start by talking a little bit about what I have planned for this blog and what I'm currently working on.</p>
+<h2>What to expect</h2>
+<p>The idea of this blog is to publish a new post every <strong>1–2 weeks</strong>. The primary goal is to post as much as possible, but I'm giving myself a little bit of breathing room.</p>
+<p>Regular posts should come out on <strong>Sundays or Mondays</strong>, and if there's no post one week, there should be another one the following week.</p>
+<p>In these posts, I wanna talk about the projects I'm currently working on, share some thoughts and give a little insight into what's happening behind the scenes of my GitHub profile.</p>
+<p>Alongside these posts, I'll also be adding more and more of my existing projects to the <strong>Projects</strong> tab for anyone who wants to check them out.</p>
+<h2>What I'm currently working on</h2>
+<h3>Rublog</h3>
+<p>Currently, I'm working on this blog itself. It might get some little updates over the next few days, which you can follow in the project's repository.</p>
+<h3>An upcoming game project</h3>
+<p>Apart from the blog, I'm currently working on a <strong>sandbox movement game</strong>.</p>
+<p>I'll get into a little more detail towards the end of this week or in next week's post, and maybe even show some screenshots of how the project is looking so far.</p>
+<p>For now, the project will probably remain private, as it's not really ready for any kind of public release yet.</p>
+<h3>A little bit about AI</h3>
+<p>This project, alongside most of my private projects, is being developed with some help from AI.</p>
+<p>The new tools that modern AI agents bring to the table are amazing, and not making use of them would honestly be kind of a waste.</p>
+<h2>What's next?</h2>
+<p>For this blog post, that's about it!</p>
+<p>Keep an eye on how the blog changes over the next few days. I might showcase some of those changes in next week's post, so stay tuned!</p>
+<p>I'm also planning to implement some sort of <strong>newsletter</strong> that notifies you whenever there's a new post.</p>
+<hr />
+<p>Have a good one.</p>
+<p><strong>Rubi</strong></p></div></div></article>
 
         <section class="preview-view" id="projects" tabindex="-1" aria-labelledby="projects-heading">
           <div class="window feed-window">

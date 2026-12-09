@@ -1,9 +1,23 @@
 <!doctype html>
-<html lang="en" data-default-hue="$theme_hue" data-default-backdrop="$backdrop" data-backdrop="$backdrop" style="--theme-hue: $theme_hue">
+<html lang="en" data-default-theme="$default_theme" data-theme="$initial_theme">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>$name</title>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const fallback = root.dataset.defaultTheme || "dark";
+      let saved = null;
+      try { saved = localStorage.getItem("rublog-theme-mode"); } catch {}
+      const mode = saved === "light" || saved === "dark"
+        ? saved
+        : fallback === "system"
+          ? (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")
+          : fallback;
+      root.dataset.theme = mode;
+    })();
+  </script>
   <link rel="stylesheet" href="assets/style.css?v=$v_style">
   <link rel="stylesheet" href="assets/custom.css?v=$v_custom">
   <script src="assets/theme.js?v=$v_theme" defer></script>
@@ -26,34 +40,10 @@
           <li><a class="nav-projects" href="#projects">$projects_label</a></li>
         </ul>
 
-        <details class="theme-menu" hidden>
-          <summary>Customize</summary>
-          <div class="theme-options">
-            <label for="theme-color">Accent color</label>
-            <select id="theme-color">
-              <option value="avatar">From avatar</option>
-              <option value="274">Ultraviolet</option>
-              <option value="194">Cyber Ice</option>
-              <option value="104">Acid Green</option>
-              <option value="326">Hyper Pink</option>
-              <option value="38">Amber</option>
-              <option value="214">Y2K Chrome</option>
-            </select>
-
-            <label for="theme-backdrop">Backdrop</label>
-            <select id="theme-backdrop">
-              <option value="grid">Cyber grid</option>
-              <option value="dots">Pixel dots</option>
-              <option value="hatch">Diagonal hatch</option>
-              <option value="clean">Solid dark</option>
-            </select>
-
-            <button type="button" id="try-avatar">Try an avatar&hellip;</button>
-            <input type="file" id="avatar-file" accept="image/*" hidden>
-            <button type="button" id="reset-theme" class="btn-subtle">Reset defaults</button>
-            <p class="theme-status" role="status"></p>
-          </div>
-        </details>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch color theme" hidden>
+          <span class="theme-toggle-dot" aria-hidden="true"></span>
+          <span class="theme-toggle-label">Light</span>
+        </button>
       </nav>
     </header>
 

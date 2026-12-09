@@ -17,12 +17,11 @@ content:
       - { name: github_limit, label: Number of GitHub repos to show, type: number }
       - { name: monogram, label: Avatar initials, type: string, required: true }
       - { name: avatar, label: Profile picture, type: image }
-      - { name: theme_hue, label: Default accent hue (0-359), type: number }
-      - name: backdrop
-        label: Default backdrop pattern
+      - name: default_theme
+        label: Default theme mode
         type: select
         options:
-          values: [grid, dots, hatch, clean]
+          values: [dark, light, system]
       - name: bulletin
         label: Optional intro box
         type: object

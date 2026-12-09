@@ -5,8 +5,7 @@
   "github": "rubigc",
   "github_limit": 4,
   "monogram": "r.",
-  "theme_hue": 274,
-  "backdrop": "grid",
+  "default_theme": "dark",
   "bulletin": {
     "title": "whoami",
     "message": "Hi I'm Rubi a software developer, this is my small blog where i will post updates to my projects or general cool stuff i do in the software engineering or homelabbing space.\n\nOutside of programming i have lots of different hobbies like all sorts of gaming, different sports and the random skill from time to time i want to learn."

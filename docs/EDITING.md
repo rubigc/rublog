@@ -6,7 +6,7 @@ All site content lives in simple JSON and Markdown files. You can edit them dire
 
 | What you want to edit | In Pages CMS | By hand |
 | --- | --- | --- |
-| Site title, tagline, profile name, handle, bio, Discord, avatar, default theme hue & backdrop | **Site and profile** | Edit matching fields in `site.json` (leave `tagline`, `handle`, or `bio` empty to hide them) |
+| Site title, tagline, profile name, handle, bio, Discord, avatar, default theme mode | **Site and profile** | Edit matching fields in `site.json` (leave `tagline`, `handle`, or `bio` empty to hide them) |
 | Live GitHub `currently` widget | **Site and profile → GitHub username / repo count** | Edit `github` and `github_limit` in `site.json` (leave `github` empty to hide) |
 | Optional intro / bulletin box | **Site and profile → Optional intro box** | Fill in `bulletin` in `site.json` (hidden while empty) |
 | `links` sidebar box | **Site and profile → Sidebar links** | Edit `contact_links` in `site.json` |
@@ -43,8 +43,8 @@ Each build regenerates both `index.html` (for direct local preview) and `dist/` 
 
 ## Default theme & custom CSS
 
-- Set `"theme_hue"` (`0`–`359`, default `274` for purple) and `"backdrop"` (`"grid"`, `"dots"`, `"hatch"`, or `"clean"`) in `site.json`.
-- Visitors can also preview other palettes, backdrops, or test an avatar color live from the **+ Customize** menu.
+- Set `"default_theme"` in `site.json` (or Pages CMS) to `"dark"` (Y2K Hardware / Brushed Gunmetal), `"light"` (Platinum OS & Cobalt), or `"system"` (matches the visitor's OS setting).
+- Visitors can flip between Light and Dark anytime from the toggle button in the top navigation bar.
 - Put your own CSS tweaks in `assets/custom.css` — it loads right after `assets/style.css` so your overrides stay separate from the core stylesheet.
 
 ## Write a journal entry

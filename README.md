@@ -2,7 +2,7 @@
 
 ![rublog retro cyber-portal preview](docs/preview.png)
 
-**rublog** is rubi's personal static blog and project site — styled like a dark Y2K / SpaceHey cyber-portal with pixel typography, retro window panels, a purple default palette, and a live GitHub activity widget.
+**rublog** is rubi's personal static blog and project site — styled with a retro OS / Y2K hardware window layout, fixed **Y2K Hardware (Dark)** and **Platinum OS & Cobalt (Light)** modes, pixel typography, and a live GitHub activity widget.
 
 [Editing guide](docs/EDITING.md) · [Site config](site.json) · [Journal](posts/) · [Projects](projects/) · [Custom CSS](assets/custom.css)
 
@@ -10,7 +10,7 @@
 
 - **Retro cyber-portal layout** — clean Y2K window frames (`rubi`, `currently`, `links`, `Latest entries`, `Projects`, and monthly archive)
 - **Live GitHub `currently` widget** — pulls your most recently pushed public repos and latest commit messages straight from GitHub in the browser, so it stays fresh without rebuilding the site
-- **Live customizer** — switch accent hues (defaulting to Ultraviolet purple, or auto-sampled from your avatar) and backdrop patterns (`grid`, `dots`, `hatch`, `clean`)
+- **Two curated theme modes** — 1-click toggle between **Y2K Hardware / Brushed Gunmetal (Dark)** and **Platinum OS & Cobalt (Light)** with zero flash on load
 - **Easy to make yours** — write your own bio, tagline, optional intro box, posts, and projects in JSON/Markdown or via [Pages CMS](.pages.yml), and add CSS tweaks in [assets/custom.css](assets/custom.css)
 
 ## Run locally
@@ -28,7 +28,7 @@ Refresh `index.html` to preview. The same build writes the deployable site to `d
 
 | What you want to change | Where to edit | What happens |
 | --- | --- | --- |
-| Name, tagline, bio, Discord, GitHub username, sidebar links, optional intro box, default hue & backdrop | [site.json](site.json) | Updates the header, profile, live GitHub widget, and default theme |
+| Name, tagline, bio, Discord, GitHub username, sidebar links, optional intro box, default theme (`dark`/`light`/`system`) | [site.json](site.json) | Updates the header, profile, live GitHub widget, and default mode |
 | Journal entries | [posts/](posts/) | Converts Markdown files into articles, journal rows, and monthly archive links |
 | Projects | [projects/](projects/) | Renders compact project cards that pop out into full Markdown windows when clicked |
 | Quick SpaceHey-style CSS tweaks | [assets/custom.css](assets/custom.css) | Overrides variables or rules cleanly on top of the base theme |

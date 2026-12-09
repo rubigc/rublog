@@ -24,7 +24,7 @@ CONTACT_ICONS = {
     "star": '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2 9.8 6l4.2.4-3.2 2.8 1 4.2L8 11.2 4.2 13.4l1-4.2L2 6.4 6.2 6z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>',
 }
 
-BACKDROPS = {"grid", "dots", "hatch", "clean"}
+THEMES = {"dark", "light", "system"}
 
 
 def asset_version(rel_path):
@@ -266,16 +266,12 @@ def build():
     complex_keys = {"footer_links", "bulletin", "contact_links"}
     fields = {k: escape(str(v or "")) for k, v in settings.items() if k not in complex_keys}
 
-    # Defaults for theme hue and backdrop pattern
-    try:
-        hue = int(settings.get("theme_hue", 274)) % 360
-    except (TypeError, ValueError):
-        hue = 274
-    backdrop = str(settings.get("backdrop", "grid")).strip().lower()
-    if backdrop not in BACKDROPS:
-        backdrop = "grid"
-    fields["theme_hue"] = str(hue)
-    fields["backdrop"] = backdrop
+    # Default theme mode (dark, light, or system)
+    default_theme = str(settings.get("default_theme", "dark")).strip().lower()
+    if default_theme not in THEMES:
+        default_theme = "dark"
+    fields["default_theme"] = default_theme
+    fields["initial_theme"] = "light" if default_theme == "light" else "dark"
 
     avatar = safe_url(settings.get("avatar"))
     github_user = (settings.get("github") or "").strip()
