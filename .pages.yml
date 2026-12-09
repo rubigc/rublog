@@ -69,39 +69,15 @@ content:
       - { name: body, type: rich-text }
   - name: projects
     label: Projects
-    type: file
-    path: projects.json
+    type: collection
+    path: projects
+    filename: '{primary}.md'
+    subfolders: false
     fields:
-      - name: sections
-        label: Page sections
-        type: block
-        list: true
-        blocks:
-          - name: text
-            label: Text or note
-            fields:
-              - { name: heading, label: Optional heading, type: string }
-              - { name: body, type: text, required: true }
-          - name: featured
-            label: Featured project grid
-            fields:
-              - { name: heading, type: string }
-              - name: items
-                label: Projects
-                type: object
-                list: true
-                fields: &project_fields
-                  - { name: title, type: string, required: true }
-                  - { name: tag, label: Short badge/tag, type: string }
-                  - { name: description, type: text }
-                  - { name: url, label: Link, type: string }
-                  - { name: image, label: Thumbnail, type: image }
-          - name: group
-            label: Project list
-            fields:
-              - { name: heading, type: string }
-              - name: items
-                label: Projects
-                type: object
-                list: true
-                fields: *project_fields
+      - { name: title, type: string, required: true }
+      - { name: tag, label: Tag / category, type: string }
+      - { name: summary, label: Short card description, type: text }
+      - { name: url, label: External link (GitHub / live URL), type: string }
+      - { name: thumbnail, label: Card image, type: image }
+      - { name: order, label: Sort order (lower shows first), type: number }
+      - { name: body, label: Full project write-up, type: rich-text }

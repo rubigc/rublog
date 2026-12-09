@@ -4,7 +4,7 @@
 
 **rublog** is rubi's personal static blog and project site — styled like a dark Y2K / SpaceHey cyber-portal with pixel typography, retro window panels, a purple default palette, and a live GitHub activity widget.
 
-[Editing guide](docs/EDITING.md) · [Site config](site.json) · [Journal](posts/) · [Projects](projects.json) · [Custom CSS](assets/custom.css)
+[Editing guide](docs/EDITING.md) · [Site config](site.json) · [Journal](posts/) · [Projects](projects/) · [Custom CSS](assets/custom.css)
 
 ## Features
 
@@ -30,7 +30,7 @@ Refresh `index.html` to preview. The same build writes the deployable site to `d
 | --- | --- | --- |
 | Name, tagline, bio, Discord, GitHub username, sidebar links, optional intro box, default hue & backdrop | [site.json](site.json) | Updates the header, profile, live GitHub widget, and default theme |
 | Journal entries | [posts/](posts/) | Converts Markdown files into articles, journal rows, and monthly archive links |
-| Project notes, featured grids, or lists | [projects.json](projects.json) | Renders project blocks in the order listed |
+| Projects | [projects/](projects/) | Renders compact project cards that pop out into full Markdown windows when clicked |
 | Quick SpaceHey-style CSS tweaks | [assets/custom.css](assets/custom.css) | Overrides variables or rules cleanly on top of the base theme |
 | Core theme tokens & layout | [assets/style.css](assets/style.css) | Controls palette, window styling, typography, and breakpoints |
 

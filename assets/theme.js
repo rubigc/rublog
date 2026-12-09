@@ -169,6 +169,23 @@ menu.addEventListener("keydown", (event) => {
 
 document.addEventListener("click", (event) => {
   if (!menu.contains(event.target)) menu.open = false;
+
+  const trigger = event.target.closest("[data-project-dialog]");
+  if (trigger) {
+    const dialog = document.getElementById(trigger.dataset.projectDialog);
+    if (dialog && typeof dialog.showModal === "function") dialog.showModal();
+    return;
+  }
+
+  const closeBtn = event.target.closest("[data-close-dialog]");
+  if (closeBtn) {
+    closeBtn.closest("dialog")?.close();
+    return;
+  }
+
+  if (event.target.matches("dialog.project-modal")) {
+    event.target.close();
+  }
 });
 
 applyTheme();

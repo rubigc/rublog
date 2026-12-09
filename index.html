@@ -96,7 +96,9 @@ body:has([id="projects"]:target) .skip-link[href="#projects"] { display: block; 
 
       <main>
         <section class="preview-view" id="journal" tabindex="-1" aria-labelledby="journal-heading">
+          <section class="window bulletin-window" aria-labelledby="bulletin-heading"><div class="window-bar"><span class="window-title" id="bulletin-heading"><span class="px-dot" aria-hidden="true"></span>whoami</span><span class="window-controls" aria-hidden="true"><span>_</span><span>&#9633;</span><span>&times;</span></span></div><div class="window-body bulletin-body"><p>Hi I&#x27;m Rubi a software developer, this is my small blog where i will post updates to my projects or general cool stuff i do in the software engineering or homelabbing space.
 
+Outside of programming i have lots of different hobbies like all sorts of gaming, different sports and the random skill from time to time i want to learn.</p></div></section>
 
           <div class="window feed-window">
             <div class="window-bar">
@@ -121,7 +123,9 @@ body:has([id="projects"]:target) .skip-link[href="#projects"] { display: block; 
               <span class="window-controls" aria-hidden="true"><span>_</span><span>&#9633;</span><span>&times;</span></span>
             </div>
             <div class="window-body">
-              <p class="empty-note">No projects yet.</p>
+              <div class="projects-grid">
+<button type="button" class="project-card" data-project-dialog="project-modal-rublog"><div class="project-card-body"><div class="project-card-head"><h3>Rublog</h3><span class="mini-tag">Dev</span></div><p class="project-card-summary">My personal blog to share thoughts, past projects, and what I&#x27;m working on behind the scenes.</p><span class="project-card-more">read more &raquo;</span></div></button>
+</div>
             </div>
           </div>
         </section>
@@ -133,5 +137,9 @@ body:has([id="projects"]:target) .skip-link[href="#projects"] { display: block; 
       <nav aria-label="Footer"><a href="#journal">Journal</a> &middot; <a href="#projects">Projects</a> &middot; <a href="https://github.com/rubigc" target="_blank" rel="noopener noreferrer">GitHub</a></nav>
     </footer>
   </div>
+
+  <dialog class="window project-modal" id="project-modal-rublog" aria-labelledby="project-title-rublog"><div class="window-bar"><span class="window-title"><span class="px-dot" aria-hidden="true"></span>projects/rublog.md</span><button type="button" class="window-close" data-close-dialog aria-label="Close window">&times;</button></div><div class="window-body project-modal-body"><div class="project-modal-header"><div class="project-modal-title-row"><h2 id="project-title-rublog">Rublog</h2><span class="mini-tag">Dev</span></div><a class="project-ext-link" href="https://github.com/rubigc/rublog" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a></div><div class="post-body"><h3>What is Rublog?</h3>
+<p>This is Rublog, my personal blog. It's a small project I've made, not just to showcase my past projects and have it sit around as some portfolio site with no real use, but also to use it as a small blog where I can share some thoughts and show what I'm working on behind the scenes of my public GitHub profile. Be it a small tool for a game I'm playing, a big game programming project I'm working on, or a cool little server setup I might put together.</p>
+<p>The front end is a very simple HTML and CSS connected to its GitHub repo and automatically deployed to Cloudflare pages. Apart from that i have an automatic Markdown to HTML converter for blog posts and I have a CMS connected to it to write all the Articles and projects.</p></div></div></dialog>
 </body>
 </html>

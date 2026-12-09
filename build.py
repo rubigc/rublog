@@ -1,6 +1,6 @@
 """Build rublog into index.html (local preview) and dist/ (Cloudflare Pages)."""
 from datetime import date
-from html import escape
+from html import escape, unescape
 from itertools import groupby
 from pathlib import Path
 from shutil import copytree, rmtree
@@ -39,33 +39,101 @@ def external_attrs(url):
     return ' target="_blank" rel="noopener noreferrer"' if url.startswith(("http://", "https://")) else ""
 
 
-def project(item):
-    title = escape(item["title"])
-    link = safe_url(item.get("url"))
-    if link:
-        title = f'<a href="{link}"{external_attrs(link)}>{title}</a>'
-    image = safe_url(item.get("image"))
-    thumb = f'<img class="entry-thumb" src="{image}" alt="">' if image else ""
-    description = escape(item.get("description") or "")
-    tag = escape(item.get("tag") or "")
-    tag_html = f'<span class="mini-tag">{tag}</span>' if tag else ""
-    return (
-        f'<article class="entry-row">{thumb}'
-        f'<div class="entry-copy"><div class="entry-title-line"><h4>{title}</h4>{tag_html}</div>'
-        f'<p>{description}</p></div></article>'
+def strip_html(html_text):
+    text = re.sub(r"<[^>]+>", " ", html_text)
+    return re.sub(r"\s+", " ", unescape(text)).strip()
+
+
+def parse_markdown_doc(path):
+    text = path.read_text(encoding="utf-8")
+    if not text.startswith("---\n") and not text.startswith("---\r\n"):
+        raise ValueError(f"{path}: missing front matter")
+    normalized = text.replace("\r\n", "\n")
+    header, body = normalized[4:].split("\n---\n", 1)
+    data = yaml.safe_load(header) or {}
+    slug = path.stem
+    if not re.fullmatch(r"[\w-]+", slug):
+        raise ValueError(f"{path}: choose a lowercase, hyphenated filename")
+    html_body = markdown.markdown(body, extensions=["fenced_code", "tables", "sane_lists"])
+    # Keep CMS media links usable in local index.html previews as well as on Pages.
+    html_body = re.sub(r'(src|href)="/media/', r'\1="media/', html_body)
+    return slug, data, html_body
+
+
+def read_project(path):
+    slug, data, html_body = parse_markdown_doc(path)
+    data["slug"] = slug
+    data["html"] = html_body
+    try:
+        data["sort_order"] = float(data["order"]) if data.get("order") is not None else 9999.0
+    except (TypeError, ValueError):
+        data["sort_order"] = 9999.0
+    summary = (data.get("summary") or "").strip()
+    if not summary:
+        plain = strip_html(html_body)
+        summary = (plain[:125].rsplit(" ", 1)[0] + "...") if len(plain) > 128 else plain
+    data["summary_text"] = summary
+    return data
+
+
+def render_projects(projects):
+    if not projects:
+        return dict(project_cards='<p class="empty-note">No projects yet.</p>', project_modals="")
+
+    cards, modals = [], []
+    for item in projects:
+        slug = item["slug"]
+        modal_id = f"project-modal-{slug}"
+        title = escape(str(item.get("title") or slug))
+        tag = escape(str(item.get("tag") or "").strip())
+        tag_html = f'<span class="mini-tag">{tag}</span>' if tag else ""
+        summary = escape(item["summary_text"])
+        image = safe_url(item.get("thumbnail"))
+        card_thumb = f'<img class="project-card-thumb" src="{image}" alt="">' if image else ""
+        modal_thumb = f'<img class="project-modal-thumb" src="{image}" alt="">' if image else ""
+
+        raw_url = (item.get("url") or "").strip()
+        link = safe_url(raw_url)
+        link_label = "GitHub" if "github.com" in raw_url.lower() else "Open link"
+        ext_link_html = (
+            f'<a class="project-ext-link" href="{link}"{external_attrs(link)}>{link_label} &#8599;</a>'
+            if link
+            else ""
+        )
+
+        cards.append(
+            f'<button type="button" class="project-card" data-project-dialog="{modal_id}">'
+            f'{card_thumb}'
+            '<div class="project-card-body">'
+            f'<div class="project-card-head"><h3>{title}</h3>{tag_html}</div>'
+            f'<p class="project-card-summary">{summary}</p>'
+            '<span class="project-card-more">read more &raquo;</span>'
+            '</div>'
+            '</button>'
+        )
+
+        body_content = item["html"].strip() or f"<p>{summary}</p>"
+        modals.append(
+            f'<dialog class="window project-modal" id="{modal_id}" aria-labelledby="project-title-{slug}">'
+            '<div class="window-bar">'
+            f'<span class="window-title"><span class="px-dot" aria-hidden="true"></span>projects/{slug}.md</span>'
+            '<button type="button" class="window-close" data-close-dialog aria-label="Close window">&times;</button>'
+            '</div>'
+            '<div class="window-body project-modal-body">'
+            '<div class="project-modal-header">'
+            f'<div class="project-modal-title-row"><h2 id="project-title-{slug}">{title}</h2>{tag_html}</div>'
+            f'{ext_link_html}'
+            '</div>'
+            f'{modal_thumb}'
+            f'<div class="post-body">{body_content}</div>'
+            '</div>'
+            '</dialog>'
+        )
+
+    return dict(
+        project_cards=f'<div class="projects-grid">\n{"".join(cards)}\n</div>',
+        project_modals="\n".join(modals),
     )
-
-
-def section(data):
-    kind = data["_block"]
-    heading = escape(data.get("heading") or "")
-    heading_html = f'<h3 class="block-heading">{heading}</h3>' if heading else ""
-    if kind == "text":
-        return f'<div class="project-note">{heading_html}<p>{escape(data["body"])}</p></div>'
-    if kind not in ("featured", "group"):
-        raise ValueError(f"Unknown Projects section: {kind}")
-    items = "".join(project(item) for item in data.get("items", []))
-    return f'<section class="project-group">{heading_html}<div class="projects-{kind}">{items}</div></section>'
 
 
 def render_bulletin(bulletin):
@@ -138,21 +206,13 @@ def render_github_widget(username, limit):
 
 
 def read_post(path):
-    text = path.read_text(encoding="utf-8")
-    if not text.startswith("---\n") and not text.startswith("---\r\n"):
-        raise ValueError(f"{path}: missing front matter")
-    normalized = text.replace("\r\n", "\n")
-    header, body = normalized[4:].split("\n---\n", 1)
-    post = yaml.safe_load(header)
-    slug = path.stem
+    slug, post, html_body = parse_markdown_doc(path)
     reserved_ids = set(re.findall(r' id="([^"]+)"', (ROOT / "template.html").read_text(encoding="utf-8")))
-    if not re.fullmatch(r"[\w-]+", slug) or slug in reserved_ids:
-        raise ValueError(f"{path}: choose a unique lowercase, hyphenated filename")
+    if slug in reserved_ids:
+        raise ValueError(f"{path}: choose a unique filename")
     post["slug"] = slug
     post["day"] = date.fromisoformat(str(post["date"])[:10])
-    post["html"] = markdown.markdown(body, extensions=["fenced_code", "tables", "sane_lists"])
-    # Keep CMS media links usable in local index.html previews as well as on Pages.
-    post["html"] = re.sub(r'(src|href)="/media/', r'\1="media/', post["html"])
+    post["html"] = html_body
     return post
 
 
@@ -260,14 +320,18 @@ def build():
     )
     fields.update(journal(posts, fields["journal_label"]))
 
+    projects_dir = ROOT / "projects"
+    projects = sorted(
+        (read_project(p) for p in projects_dir.glob("*.md")) if projects_dir.exists() else (),
+        key=lambda p: (p["sort_order"], str(p.get("title") or "").lower(), p["slug"]),
+    )
+    fields.update(render_projects(projects))
+
     views = ["journal", "projects", *(p["slug"] for p in posts)]
     fields["skip_links"] = "\n".join(f'<a class="skip-link" href="#{v}">Skip to content</a>' for v in views)
     fields["skip_styles"] = "\n".join(
         f'body:has([id="{v}"]:target) .skip-link[href="#{v}"] {{ display: block; }}' for v in views
     )
-
-    sections = json.loads((ROOT / "projects.json").read_text(encoding="utf-8")).get("sections", [])
-    fields["project_sections"] = "\n".join(map(section, sections)) or '<p class="empty-note">No projects yet.</p>'
 
     fields["archive_hidden"] = "" if posts else "hidden"
     fields["archive_link"] = f'<a class="jump-link" href="#archive">{fields["archive_label"]}</a>' if posts else ""

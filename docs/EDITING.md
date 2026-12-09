@@ -11,7 +11,7 @@ All site content lives in simple JSON and Markdown files. You can edit them dire
 | Optional intro / bulletin box | **Site and profile → Optional intro box** | Fill in `bulletin` in `site.json` (hidden while empty) |
 | `links` sidebar box | **Site and profile → Sidebar links** | Edit `contact_links` in `site.json` |
 | Journal posts & screenshots | **Journal posts** | Add `.md` files in `posts/` and images in `media/` |
-| Projects page blocks | **Projects** | Edit `sections` in `projects.json` |
+| Projects | **Projects** | Add `.md` files in `projects/` (short `summary` shows on the card; full Markdown body pops out on click) |
 | Quick CSS tweaks | Edit in repo | Add overrides to `assets/custom.css` |
 | Core theme & window structure | Edit in repo | `assets/style.css`, `template.html`, `build.py`, `assets/theme.js`, `assets/github.js` |
 
@@ -23,7 +23,7 @@ Install the two Python build dependencies once:
 python -m pip install -r requirements.txt
 ```
 
-Whenever you edit `site.json`, `projects.json`, `posts/`, or `assets/`, run:
+Whenever you edit `site.json`, `posts/`, `projects/`, or `assets/`, run:
 
 ```powershell
 python build.py
@@ -68,31 +68,20 @@ Write your entry here in Markdown.
 
 Entries sort automatically by date (newest first), and the monthly **Archive** window appears in the sidebar once you have at least one post.
 
-## Arrange Projects
+## Add a project
 
-Edit `projects.json` (or use **Projects** in Pages CMS) with any mix of `text`, `featured`, and `group` blocks:
+Each project is a Markdown file in `projects/` (or an entry under **Projects** in Pages CMS). On the Projects tab it renders as a compact card showing the title, tag, optional thumbnail, and short `summary`; clicking the card pops out a retro window with the full Markdown write-up and external link button.
 
-```json
-{
-  "sections": [
-    {
-      "_block": "text",
-      "body": "Things I'm building."
-    },
-    {
-      "_block": "featured",
-      "heading": "Featured",
-      "items": [
-        {
-          "title": "rublog",
-          "tag": "web",
-          "description": "My personal blog and project portal.",
-          "url": "https://github.com/rubigc/rublog"
-        }
-      ]
-    }
-  ]
-}
+```markdown
+---
+title: Rublog
+tag: Dev
+summary: Short 1-2 line description shown on the project card.
+url: https://github.com/rubigc/rublog
+order: 1
+---
+
+Full project write-up in **Markdown** — headings, code blocks, screenshots, and lists all work here.
 ```
 
 ## Edit online & deploy
