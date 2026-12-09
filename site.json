@@ -1,20 +1,15 @@
 {
   "name": "rublog",
-  "tagline": "",
   "author": "rubi",
-  "handle": "",
-  "bio": "",
   "discord": "rubi.dll",
   "github": "rubigc",
   "github_limit": 4,
   "monogram": "r.",
-  "avatar": "",
   "theme_hue": 274,
   "backdrop": "grid",
   "bulletin": {
-    "title": "",
-    "message": "",
-    "tags": []
+    "title": "whoami",
+    "message": "Hi I'm Rubi a software developer, this is my small blog where i will post updates to my projects or general cool stuff i do in the software engineering or homelabbing space.\n\nOutside of programming i have lots of different hobbies like all sorts of gaming, different sports and the random skill from time to time i want to learn."
   },
   "contact_links": [
     {
