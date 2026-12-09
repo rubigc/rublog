@@ -2,7 +2,7 @@
 
 ![rublog retro cyber-portal preview](docs/preview.png)
 
-**rublog** is rubi's personal static blog and project site — styled with a retro OS / Y2K hardware window layout, fixed **Y2K Hardware (Dark)** and **Platinum OS & Cobalt (Light)** modes, pixel typography, and a live GitHub activity widget.
+**rublog** is rubi's personal static blog and project site — styled with a retro workstation OS window layout, fixed **Win2K / IRIX Midnight Cobalt (Dark)** and **Platinum OS & Cobalt (Light)** modes, pixel typography, and a live GitHub activity widget.
 
 [Editing guide](docs/EDITING.md) · [Site config](site.json) · [Journal](posts/) · [Projects](projects/) · [Custom CSS](assets/custom.css)
 
@@ -10,7 +10,7 @@
 
 - **Retro cyber-portal layout** — clean Y2K window frames (`rubi`, `currently`, `links`, `Latest entries`, `Projects`, and monthly archive)
 - **Live GitHub `currently` widget** — pulls your most recently pushed public repos and latest commit messages straight from GitHub in the browser, so it stays fresh without rebuilding the site
-- **Two curated theme modes** — 1-click toggle between **Y2K Hardware / Brushed Gunmetal (Dark)** and **Platinum OS & Cobalt (Light)** with zero flash on load
+- **Two curated theme modes** — automatic system preference (`dark`/`light`) plus a 1-click toggle between **Win2K / IRIX Midnight Cobalt (Dark)** and **Platinum OS & Cobalt (Light)** with zero flash on load
 - **Easy to make yours** — write your own bio, tagline, optional intro box, posts, and projects in JSON/Markdown or via [Pages CMS](.pages.yml), and add CSS tweaks in [assets/custom.css](assets/custom.css)
 
 ## Run locally

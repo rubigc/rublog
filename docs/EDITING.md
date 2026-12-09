@@ -43,7 +43,7 @@ Each build regenerates both `index.html` (for direct local preview) and `dist/` 
 
 ## Default theme & custom CSS
 
-- Set `"default_theme"` in `site.json` (or Pages CMS) to `"dark"` (Y2K Hardware / Brushed Gunmetal), `"light"` (Platinum OS & Cobalt), or `"system"` (matches the visitor's OS setting).
+- Set `"default_theme"` in `site.json` (or Pages CMS) to `"system"` (matches the visitor's browser/OS setting), `"dark"` (Win2K / IRIX Midnight Cobalt), or `"light"` (Platinum OS & Cobalt).
 - Visitors can flip between Light and Dark anytime from the toggle button in the top navigation bar.
 - Put your own CSS tweaks in `assets/custom.css` — it loads right after `assets/style.css` so your overrides stay separate from the core stylesheet.
 

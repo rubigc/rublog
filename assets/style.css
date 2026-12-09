@@ -6,7 +6,7 @@
 
 /* ==========================================================================
    rublog design tokens — two fixed hand-tuned modes:
-   1. Dark  : Y2K Hardware / Brushed Gunmetal
+   1. Dark  : Win2K / IRIX Midnight Cobalt
    2. Light : Platinum OS & Cobalt
    Override anything cleanly in assets/custom.css.
    ========================================================================== */
@@ -19,70 +19,70 @@
   --font-body: Consolas, "Lucida Console", "Courier New", monospace;
 }
 
-/* DARK MODE — Y2K Hardware / Brushed Gunmetal */
+/* DARK MODE — Win2K / IRIX Midnight Cobalt */
 :root,
 html[data-theme="dark"] {
   color-scheme: dark;
-  --workspace: #14171d;
-  --grid-line: rgba(210, 222, 240, 0.05);
-  --frame: #252a33;
-  --frame-border: #788498;
-  --masthead-bg: linear-gradient(180deg, #333a47, #232832);
-  --nav-bg: #2b313d;
+  --workspace: #0c0f14;
+  --grid-line: rgba(140, 170, 220, 0.06);
+  --frame: #181c24;
+  --frame-border: #525d70;
+  --masthead-bg: linear-gradient(180deg, #222834, #171b23);
+  --nav-bg: #1d222c;
 
-  --paper: #13161c;
-  --surface: #1c2028;
-  --inset-bg: #1a1f27;
-  --avatar-bg: linear-gradient(145deg, #394254, #181c24);
+  --paper: #11141a;
+  --surface: #181c24;
+  --inset-bg: #171b23;
+  --avatar-bg: linear-gradient(145deg, #253047, #12161f);
 
-  --bar-primary-bg: linear-gradient(180deg, #3b4456, #282f3c);
-  --bar-primary-ink: #f3f6fc;
-  --bar-primary-stripe: 4px solid #4c8dff;
-  --bar-primary-hi: rgba(255, 255, 255, 0.2);
+  --bar-primary-bg: linear-gradient(90deg, #1a45b8, #2c62e8);
+  --bar-primary-ink: #ffffff;
+  --bar-primary-stripe: 0px solid transparent;
+  --bar-primary-hi: rgba(255, 255, 255, 0.24);
 
-  --bar-secondary-bg: linear-gradient(180deg, #323845, #252a34);
-  --bar-secondary-ink: #d4dce9;
+  --bar-secondary-bg: linear-gradient(180deg, #2c3340, #222833);
+  --bar-secondary-ink: #dde3ee;
 
-  --bevel-hi: rgba(255, 255, 255, 0.18);
-  --bevel-lo: rgba(0, 0, 0, 0.52);
-  --win-hi: rgba(0, 0, 0, 0.32);
+  --bevel-hi: rgba(255, 255, 255, 0.12);
+  --bevel-lo: rgba(0, 0, 0, 0.56);
+  --win-hi: rgba(255, 255, 255, 0.06);
 
-  --heading: #f4f7fc;
-  --title-shadow: 2px 2px 0 #101318;
-  --ink: #dfe5f0;
-  --muted: #96a0b3;
-  --link: #7cb2ff;
-  --link-hover: #b6d4ff;
+  --heading: #f2f5fa;
+  --title-shadow: 2px 2px 0 #0a0d12;
+  --ink: #dde2ec;
+  --muted: #8f99ad;
+  --link: #7ab0ff;
+  --link-hover: #b8d5ff;
   --visited: #b5a6ff;
-  --accent: #4c8dff;
-  --focus: #7cb2ff;
+  --accent: #3b74ff;
+  --focus: #7ab0ff;
 
-  --edge: #5d677a;
-  --edge-bright: #7cb2ff;
-  --rule: #2d3442;
-  --code-fill: #1b2029;
+  --edge: #4a5468;
+  --edge-bright: #6f9eff;
+  --rule: #29303d;
+  --code-fill: #181c24;
 
-  --ctrl-bg: #343b48;
-  --ctrl-hover: #424b5c;
-  --ctrl-border: #6f7b90;
-  --ctrl-ink: #e6ecf7;
+  --ctrl-bg: #262c38;
+  --ctrl-hover: #323a4a;
+  --ctrl-border: #58647a;
+  --ctrl-ink: #d8dfec;
 
-  --tab-active-bg: #141820;
-  --tab-active-border: #4c8dff;
-  --tab-active-ink: #94c3ff;
+  --tab-active-bg: #2052d6;
+  --tab-active-border: #5d8dff;
+  --tab-active-ink: #ffffff;
 
-  --tag-bg: #1d273b;
-  --tag-border: #4c8dff;
-  --tag-ink: #a6cbff;
+  --tag-bg: #162547;
+  --tag-border: #3b64bf;
+  --tag-ink: #96beff;
 
-  --btn-bg: #26344f;
-  --btn-hover: #30456b;
-  --btn-border: #5588e6;
-  --btn-ink: #edf4ff;
+  --btn-bg: #2052d6;
+  --btn-hover: #2b60eb;
+  --btn-border: #5d8dff;
+  --btn-ink: #ffffff;
 
-  --frame-shadow: rgba(0, 0, 0, 0.5);
-  --win-shadow: rgba(0, 0, 0, 0.56);
-  --backdrop-dim: rgba(8, 10, 14, 0.76);
+  --frame-shadow: rgba(0, 0, 0, 0.55);
+  --win-shadow: rgba(0, 0, 0, 0.72);
+  --backdrop-dim: rgba(6, 9, 14, 0.76);
   --toggle-dot: #f5d66b;
 }
 
