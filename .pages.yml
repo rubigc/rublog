@@ -1,0 +1,128 @@
+media:
+  input: media
+  output: /media
+content:
+  - name: site
+    label: Site and profile
+    type: file
+    path: site.json
+    fields:
+      - { name: name, label: Site name, type: string, required: true }
+      - { name: tagline, type: string, required: true }
+      - { name: author, label: Profile name, type: string, required: true }
+      - { name: handle, label: Handle, type: string }
+      - { name: status, label: Status badge, type: string }
+      - { name: mood, label: Current mood, type: string }
+      - { name: bio, type: text, required: true }
+      - { name: discord, label: Discord username, type: string, required: true }
+      - { name: monogram, label: Avatar initials, type: string, required: true }
+      - { name: avatar, label: Profile picture, type: image }
+      - { name: theme_hue, label: Default accent hue (0-359), type: number }
+      - name: backdrop
+        label: Default backdrop pattern
+        type: select
+        options:
+          values: [grid, dots, hatch, clean]
+      - name: bulletin
+        label: Welcome bulletin box
+        type: object
+        fields:
+          - { name: title, label: Window title, type: string }
+          - { name: message, label: Bulletin text, type: text }
+          - { name: tags, label: Interest tags, type: string, list: true }
+      - name: currently
+        label: Currently widget
+        type: object
+        list: true
+        fields:
+          - { name: label, type: string, required: true }
+          - { name: value, type: string, required: true }
+      - name: contact_links
+        label: Sidebar links
+        type: object
+        list: true
+        fields:
+          - { name: label, type: string, required: true }
+          - { name: url, label: Destination, type: string, required: true }
+          - name: icon
+            type: select
+            options:
+              values: [code, note, folder, clock, link, star]
+      - name: badges
+        label: 88x31 pixel stamps
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Main text (or alt text), type: string, required: true }
+          - { name: sub, label: Bottom sub-label, type: string }
+          - name: style
+            label: Color style (when no image)
+            type: select
+            options:
+              values: [cyber, acid, ice, violet, amber, pink, chrome]
+          - { name: image, label: Optional 88x31 image, type: image }
+          - { name: url, label: Optional link, type: string }
+      - { name: journal_label, label: Journal tab, type: string, required: true }
+      - { name: journal_heading, label: Journal heading, type: string, required: true }
+      - { name: projects_label, label: Projects tab, type: string, required: true }
+      - { name: archive_label, label: Archive heading, type: string, required: true }
+      - { name: footer, label: Footer text, type: string, required: true }
+      - name: footer_links
+        label: Footer links
+        type: object
+        list: true
+        fields:
+          - { name: label, type: string, required: true }
+          - { name: url, label: Destination, type: string, required: true }
+  - name: journal
+    label: Journal posts
+    type: collection
+    path: posts
+    filename: '{year}-{month}-{day}-{primary}.md'
+    subfolders: false
+    fields:
+      - { name: title, type: string, required: true }
+      - { name: date, type: date, required: true }
+      - { name: summary, label: Journal excerpt, type: text }
+      - { name: short_title, label: Short archive title, type: string }
+      - { name: category, type: string }
+      - { name: thumbnail, type: image }
+      - { name: body, type: rich-text }
+  - name: projects
+    label: Projects
+    type: file
+    path: projects.json
+    fields:
+      - name: sections
+        label: Page sections
+        type: block
+        list: true
+        blocks:
+          - name: text
+            label: Text or note
+            fields:
+              - { name: heading, label: Optional heading, type: string }
+              - { name: body, type: text, required: true }
+          - name: featured
+            label: Featured project grid
+            fields:
+              - { name: heading, type: string }
+              - name: items
+                label: Projects
+                type: object
+                list: true
+                fields: &project_fields
+                  - { name: title, type: string, required: true }
+                  - { name: tag, label: Short badge/tag, type: string }
+                  - { name: description, type: text }
+                  - { name: url, label: Link, type: string }
+                  - { name: image, label: Thumbnail, type: image }
+          - name: group
+            label: Project list
+            fields:
+              - { name: heading, type: string }
+              - name: items
+                label: Projects
+                type: object
+                list: true
+                fields: *project_fields

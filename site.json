@@ -1,0 +1,115 @@
+{
+  "name": "rublog",
+  "tagline": "notes, projects & little corners of the web",
+  "author": "rubi",
+  "handle": "@rubi.dll",
+  "status": "ONLINE!",
+  "mood": "tinkering",
+  "bio": "building small web things, messing with retro interfaces, and collecting cool pixels.",
+  "discord": "rubi.dll",
+  "monogram": "r.",
+  "avatar": "",
+  "theme_hue": 194,
+  "backdrop": "grid",
+  "bulletin": {
+    "title": "welcome to rublog",
+    "message": "my personal cyber-portal for dev notes, experiments, and screenshots from around the web. poke around the sidebar or switch the accent palette up top.",
+    "tags": [
+      "cybercore",
+      "retro web",
+      "dev notes",
+      "pixels"
+    ]
+  },
+  "contact_links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/rubigc",
+      "icon": "code"
+    },
+    {
+      "label": "Journal",
+      "url": "#journal",
+      "icon": "note"
+    },
+    {
+      "label": "Projects",
+      "url": "#projects",
+      "icon": "folder"
+    },
+    {
+      "label": "Stamps",
+      "url": "#badges-heading",
+      "icon": "star"
+    }
+  ],
+  "currently": [
+    {
+      "label": "building",
+      "value": "rublog"
+    },
+    {
+      "label": "listening",
+      "value": "y2k synths & breakcore"
+    },
+    {
+      "label": "playing",
+      "value": "late-night ranked"
+    },
+    {
+      "label": "vibe",
+      "value": "best viewed on pc"
+    }
+  ],
+  "badges": [
+    {
+      "label": "RUBLOG",
+      "sub": "v1.0",
+      "style": "cyber"
+    },
+    {
+      "label": "HAND CODED",
+      "sub": "HTML+CSS",
+      "style": "acid"
+    },
+    {
+      "label": "Y2K",
+      "sub": "PORTAL",
+      "style": "ice"
+    },
+    {
+      "label": "BEST VIEWED",
+      "sub": "ON PC",
+      "style": "violet"
+    },
+    {
+      "label": "DARK",
+      "sub": "MODE",
+      "style": "amber"
+    },
+    {
+      "label": "88x31",
+      "sub": "STAMPS",
+      "style": "pink"
+    }
+  ],
+  "journal_label": "Journal",
+  "journal_heading": "Latest entries",
+  "projects_label": "Projects",
+  "archive_label": "Archive",
+  "footer": "rublog // crafted by rubi",
+  "footer_links": [
+    {
+      "label": "Journal",
+      "url": "#journal"
+    },
+    {
+      "label": "Projects",
+      "url": "#projects"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/rubigc"
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en" data-default-hue="$theme_hue" data-default-backdrop="$backdrop" data-backdrop="$backdrop" style="--theme-hue: $theme_hue">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>$name</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/custom.css">
+  <script src="assets/theme.js" defer></script>
+  <style>$skip_styles</style>
+</head>
+<body>
+  $skip_links
+
+  <div class="site-frame">
+    <div class="portal-topbar">
+      <div class="portal-brand">
+        <span class="portal-sigil" aria-hidden="true">&#9670;</span>
+        <span>$name // personal web portal</span>
+      </div>
+      <div class="portal-meta">
+        $status_badge
+        <span class="portal-counter">$post_count</span>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="masthead">
+        <div class="masthead-copy">
+          <h1><a href="#journal">$name</a></h1>
+          <p class="tagline">$tagline</p>
+        </div>
+        <div class="masthead-chip" aria-hidden="true">
+          <span>RUBLOG // v1.0</span>
+          <span>NET: ONLINE</span>
+        </div>
+      </div>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a class="nav-journal" href="#journal">$journal_label</a></li>
+          <li><a class="nav-projects" href="#projects">$projects_label</a></li>
+        </ul>
+
+        <details class="theme-menu" hidden>
+          <summary>Customize</summary>
+          <div class="theme-options">
+            <label for="theme-color">Accent color</label>
+            <select id="theme-color">
+              <option value="avatar">From avatar</option>
+              <option value="194">Cyber Ice</option>
+              <option value="104">Acid Green</option>
+              <option value="278">Ultraviolet</option>
+              <option value="326">Hyper Pink</option>
+              <option value="38">Amber</option>
+              <option value="214">Y2K Chrome</option>
+            </select>
+
+            <label for="theme-backdrop">Backdrop</label>
+            <select id="theme-backdrop">
+              <option value="grid">Cyber grid</option>
+              <option value="dots">Pixel dots</option>
+              <option value="hatch">Diagonal hatch</option>
+              <option value="clean">Solid dark</option>
+            </select>
+
+            <button type="button" id="try-avatar">Try an avatar&hellip;</button>
+            <input type="file" id="avatar-file" accept="image/*" hidden>
+            <button type="button" id="reset-theme" class="btn-subtle">Reset defaults</button>
+            <p class="theme-status" role="status"></p>
+          </div>
+        </details>
+      </nav>
+    </header>
+
+    <div class="site-columns">
+      <aside class="sidebar" aria-label="Profile and widgets">
+        <section class="window profile-window" aria-labelledby="profile-heading">
+          <div class="window-bar">
+            <span class="window-title">$author.exe</span>
+            <span class="window-controls" aria-hidden="true"><span>_</span><span>&#9633;</span><span>&times;</span></span>
+          </div>
+          <div class="window-body profile">
+            <div class="profile-picture">
+              <span aria-hidden="true">$monogram</span>
+              $avatar_image
+            </div>
+            <div class="profile-identity">
+              <h2 id="profile-heading">$author</h2>
+              $handle_line
+            </div>
+            <p class="profile-bio">$bio</p>
+            <div class="profile-status-block">
+              $mood_line
+              <p class="discord-contact">
+                <svg width="17" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                  <path d="M20.3 4.4a19 19 0 0 0-4.6-1.5l-.6 1.2a18 18 0 0 0-6.2 0l-.6-1.2a19 19 0 0 0-4.6 1.5C.9 8.6.1 12.7.5 16.8a19 19 0 0 0 5.6 2.9l1.2-1.9-1.8-.9.4-.3a14 14 0 0 0 12.2 0l.4.3-1.8.9 1.2 1.9a19 19 0 0 0 5.6-2.9c.5-4.8-.8-8.8-3.2-12.4ZM8.3 14.9c-1.1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 2 1 2 2.2-.9 2.2-2 2.2Zm7.4 0c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2Z"/>
+                </svg>
+                <span>Discord <strong>$discord</strong></span>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        $currently_widget
+        $contact_widget
+
+        <section $archive_hidden class="window sidebar-window archive" id="archive" tabindex="-1" aria-labelledby="archive-heading">
+          <div class="window-bar">
+            <span class="window-title" id="archive-heading">$archive_label</span>
+            <span class="window-controls" aria-hidden="true"><span>_</span><span>&times;</span></span>
+          </div>
+          <div class="window-body archive-body">
+            $archive_rows
+          </div>
+        </section>
+      </aside>
+
+      <main>
+        <section class="preview-view" id="journal" tabindex="-1" aria-labelledby="journal-heading">
+          $bulletin_widget
+
+          <div class="window feed-window">
+            <div class="window-bar">
+              <span class="window-title" id="journal-heading"><span class="px-dot" aria-hidden="true"></span>$journal_heading</span>
+              <span class="window-bar-right">
+                $archive_link
+                <span class="window-controls" aria-hidden="true"><span>_</span><span>&#9633;</span><span>&times;</span></span>
+              </span>
+            </div>
+            <div class="window-body">
+              $journal_rows
+            </div>
+          </div>
+        </section>
+
+        $articles
+
+        <section class="preview-view" id="projects" tabindex="-1" aria-labelledby="projects-heading">
+          <div class="window feed-window">
+            <div class="window-bar">
+              <span class="window-title" id="projects-heading"><span class="px-dot" aria-hidden="true"></span>$projects_label</span>
+              <span class="window-controls" aria-hidden="true"><span>_</span><span>&#9633;</span><span>&times;</span></span>
+            </div>
+            <div class="window-body">
+              $project_sections
+            </div>
+          </div>
+        </section>
+
+        $badges_widget
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <span>$footer</span>
+      <nav aria-label="Footer">$footer_nav</nav>
+    </footer>
+  </div>
+</body>
+</html>

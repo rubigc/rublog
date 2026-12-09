@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" data-default-hue="194" data-default-backdrop="grid" data-backdrop="grid" style="--theme-hue: 194">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>rublog</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/custom.css">
+  <script src="assets/theme.js" defer></script>
+  <style>body:has([id="journal"]:target) .skip-link[href="#journal"] { display: block; }
+body:has([id="projects"]:target) .skip-link[href="#projects"] { display: block; }</style>
+</head>
+<body>
+  <a class="skip-link" href="#journal">Skip to content</a>
+<a class="skip-link" href="#projects">Skip to content</a>
+
+  <div class="site-frame">
+    <div class="portal-topbar">
+      <div class="portal-brand">
+        <span class="portal-sigil" aria-hidden="true">&#9670;</span>
+        <span>rublog // personal web portal</span>
+      </div>
+      <div class="portal-meta">
+        <span class="status-pill"><span class="status-led" aria-hidden="true"></span>ONLINE!</span>
+        <span class="portal-counter">0 entries</span>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="masthead">
+        <div class="masthead-copy">
+          <h1><a href="#journal">rublog</a></h1>
+          <p class="tagline">notes, projects &amp; little corners of the web</p>
+        </div>
+        <div class="masthead-chip" aria-hidden="true">
+          <span>RUBLOG // v1.0</span>
+          <span>NET: ONLINE</span>
+        </div>
+      </div>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a class="nav-journal" href="#journal">Journal</a></li>
+          <li><a class="nav-projects" href="#projects">Projects</a></li>
+        </ul>
+
+        <details class="theme-menu" hidden>
+          <summary>Customize</summary>
+          <div class="theme-options">
+            <label for="theme-color">Accent color</label>
+            <select id="theme-color">
+              <option value="avatar">From avatar</option>
+              <option value="194">Cyber Ice</option>
+              <option value="104">Acid Green</option>
+              <option value="278">Ultraviolet</option>
+              <option value="326">Hyper Pink</option>
+              <option value="38">Amber</option>
+              <option value="214">Y2K Chrome</option>
+            </select>
+
+            <label for="theme-backdrop">Backdrop</label>
+            <select id="theme-backdrop">
+              <option value="grid">Cyber grid</option>
+              <option value="dots">Pixel dots</option>
+              <option value="hatch">Diagonal hatch</option>
+              <option value="clean">Solid dark</option>
+            </select>
+
+            <button type="button" id="try-avatar">Try an avatar&hellip;</button>
+            <input type="file" id="avatar-file" accept="image/*" hidden>
+            <button type="button" id="reset-theme" class="btn-subtle">Reset defaults</button>
+            <p class="theme-status" role="status"></p>
+          </div>
+        </details>
+      </nav>
+    </header>
+
+    <div class="site-columns">
+      <aside class="sidebar" aria-label="Profile and widgets">
+        <section class="window profile-window" aria-labelledby="profile-heading">
+          <div class="window-bar">
+            <span class="window-title">rubi.exe</span>
+            <span class="window-controls" aria-hidden="true"><span>_</span><span>&#9633;</span><span>&times;</span></span>
+          </div>
+          <div class="window-body profile">
+            <div class="profile-picture">
+              <span aria-hidden="true">r.</span>
+
+            </div>
+            <div class="profile-identity">
+              <h2 id="profile-heading">rubi</h2>
+              <span class="profile-handle">@rubi.dll</span>
+            </div>
+            <p class="profile-bio">building small web things, messing with retro interfaces, and collecting cool pixels.</p>
+            <div class="profile-status-block">
+              <p class="mood-line"><span class="meta-key">mood</span> <span>tinkering</span></p>
+              <p class="discord-contact">
+                <svg width="17" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                  <path d="M20.3 4.4a19 19 0 0 0-4.6-1.5l-.6 1.2a18 18 0 0 0-6.2 0l-.6-1.2a19 19 0 0 0-4.6 1.5C.9 8.6.1 12.7.5 16.8a19 19 0 0 0 5.6 2.9l1.2-1.9-1.8-.9.4-.3a14 14 0 0 0 12.2 0l.4.3-1.8.9 1.2 1.9a19 19 0 0 0 5.6-2.9c.5-4.8-.8-8.8-3.2-12.4ZM8.3 14.9c-1.1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 2 1 2 2.2-.9 2.2-2 2.2Zm7.4 0c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2Z"/>
+                </svg>
+                <span>Discord <strong>rubi.dll</strong></span>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="window sidebar-window" aria-labelledby="currently-heading"><div class="window-bar"><span class="window-title" id="currently-heading">currently.log</span><span class="window-controls" aria-hidden="true"><span>_</span><span>&times;</span></span></div><dl class="currently-list"><div class="currently-row"><dt>building</dt><dd>rublog</dd></div><div class="currently-row"><dt>listening</dt><dd>y2k synths &amp; breakcore</dd></div><div class="currently-row"><dt>playing</dt><dd>late-night ranked</dd></div><div class="currently-row"><dt>vibe</dt><dd>best viewed on pc</dd></div></dl></section>
+        <section class="window sidebar-window" aria-labelledby="contact-heading"><div class="window-bar"><span class="window-title" id="contact-heading">links &amp; nav</span><span class="window-controls" aria-hidden="true"><span>_</span><span>&times;</span></span></div><ul class="contact-grid"><li><a href="https://github.com/rubigc" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4 1 8l4 4M11 4l4 4-4 4M9 2 7 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg><span>GitHub</span></a></li><li><a href="#journal"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h10v12H3zM5 5h6M5 8h6M5 11h4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Journal</span></a></li><li><a href="#projects"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h4l2 2h6v8H2z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Projects</span></a></li><li><a href="#badges-heading"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2 9.8 6l4.2.4-3.2 2.8 1 4.2L8 11.2 4.2 13.4l1-4.2L2 6.4 6.2 6z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>Stamps</span></a></li></ul></section>
+
+        <section hidden class="window sidebar-window archive" id="archive" tabindex="-1" aria-labelledby="archive-heading">
+          <div class="window-bar">
+            <span class="window-title" id="archive-heading">Archive</span>
+            <span class="window-controls" aria-hidden="true"><span>_</span><span>&times;</span></span>
+          </div>
+          <div class="window-body archive-body">
+
+          </div>
+        </section>
+      </aside>
+
+      <main>
+        <section class="preview-view" id="journal" tabindex="-1" aria-labelledby="journal-heading">
+          <section class="window bulletin-window" aria-labelledby="bulletin-heading"><div class="window-bar"><span class="window-title" id="bulletin-heading"><span class="px-dot" aria-hidden="true"></span>welcome to rublog</span><span class="window-controls" aria-hidden="true"><span>_</span><span>&#9633;</span><span>&times;</span></span></div><div class="window-body bulletin-body"><p>my personal cyber-portal for dev notes, experiments, and screenshots from around the web. poke around the sidebar or switch the accent palette up top.</p><div class="tag-row" aria-label="Interests"><span class="tag-pill">#cybercore</span><span class="tag-pill">#retro web</span><span class="tag-pill">#dev notes</span><span class="tag-pill">#pixels</span></div></div></section>
+
+          <div class="window feed-window">
+            <div class="window-bar">
+              <span class="window-title" id="journal-heading"><span class="px-dot" aria-hidden="true"></span>Latest entries</span>
+              <span class="window-bar-right">
+
+                <span class="window-controls" aria-hidden="true"><span>_</span><span>&#9633;</span><span>&times;</span></span>
+              </span>
+            </div>
+            <div class="window-body">
+              <div class="empty-panel"><p class="empty-title">// no journal logs yet</p><p>Drop a Markdown file into <code>posts/</code> or publish from Pages CMS to log your first entry.</p></div>
+            </div>
+          </div>
+        </section>
+
+
+
+        <section class="preview-view" id="projects" tabindex="-1" aria-labelledby="projects-heading">
+          <div class="window feed-window">
+            <div class="window-bar">
+              <span class="window-title" id="projects-heading"><span class="px-dot" aria-hidden="true"></span>Projects</span>
+              <span class="window-controls" aria-hidden="true"><span>_</span><span>&#9633;</span><span>&times;</span></span>
+            </div>
+            <div class="window-body">
+              <div class="empty-panel"><p class="empty-title">// project bay empty</p><p>Add featured grids, lists, or notes in <code>projects.json</code> or via Pages CMS.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="window stamps-window" aria-labelledby="badges-heading"><div class="window-bar"><span class="window-title" id="badges-heading"><span class="px-dot" aria-hidden="true"></span>88x31 stamps</span><span class="window-controls" aria-hidden="true"><span>_</span><span>&#9633;</span><span>&times;</span></span></div><div class="badge-wall"><span class="pixel-badge badge-cyber"><span class="badge-main">RUBLOG</span><span class="badge-sub">v1.0</span></span><span class="pixel-badge badge-acid"><span class="badge-main">HAND CODED</span><span class="badge-sub">HTML+CSS</span></span><span class="pixel-badge badge-ice"><span class="badge-main">Y2K</span><span class="badge-sub">PORTAL</span></span><span class="pixel-badge badge-violet"><span class="badge-main">BEST VIEWED</span><span class="badge-sub">ON PC</span></span><span class="pixel-badge badge-amber"><span class="badge-main">DARK</span><span class="badge-sub">MODE</span></span><span class="pixel-badge badge-pink"><span class="badge-main">88x31</span><span class="badge-sub">STAMPS</span></span></div></section>
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <span>rublog // crafted by rubi</span>
+      <nav aria-label="Footer"><a href="#journal">Journal</a> &middot; <a href="#projects">Projects</a> &middot; <a href="https://github.com/rubigc" target="_blank" rel="noopener noreferrer">GitHub</a></nav>
+    </footer>
+  </div>
+</body>
+</html>
