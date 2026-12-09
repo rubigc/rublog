@@ -8,13 +8,13 @@ content:
     path: site.json
     fields:
       - { name: name, label: Site name, type: string, required: true }
-      - { name: tagline, type: string, required: true }
+      - { name: tagline, type: string }
       - { name: author, label: Profile name, type: string, required: true }
       - { name: handle, label: Handle, type: string }
-      - { name: status, label: Status badge, type: string }
-      - { name: mood, label: Current mood, type: string }
-      - { name: bio, type: text, required: true }
-      - { name: discord, label: Discord username, type: string, required: true }
+      - { name: bio, type: text }
+      - { name: discord, label: Discord username, type: string }
+      - { name: github, label: GitHub username (for live Currently widget), type: string }
+      - { name: github_limit, label: Number of GitHub repos to show, type: number }
       - { name: monogram, label: Avatar initials, type: string, required: true }
       - { name: avatar, label: Profile picture, type: image }
       - { name: theme_hue, label: Default accent hue (0-359), type: number }
@@ -24,19 +24,12 @@ content:
         options:
           values: [grid, dots, hatch, clean]
       - name: bulletin
-        label: Welcome bulletin box
+        label: Optional intro box
         type: object
         fields:
           - { name: title, label: Window title, type: string }
-          - { name: message, label: Bulletin text, type: text }
-          - { name: tags, label: Interest tags, type: string, list: true }
-      - name: currently
-        label: Currently widget
-        type: object
-        list: true
-        fields:
-          - { name: label, type: string, required: true }
-          - { name: value, type: string, required: true }
+          - { name: message, label: Intro text, type: text }
+          - { name: tags, label: Tags, type: string, list: true }
       - name: contact_links
         label: Sidebar links
         type: object
@@ -48,20 +41,6 @@ content:
             type: select
             options:
               values: [code, note, folder, clock, link, star]
-      - name: badges
-        label: 88x31 pixel stamps
-        type: object
-        list: true
-        fields:
-          - { name: label, label: Main text (or alt text), type: string, required: true }
-          - { name: sub, label: Bottom sub-label, type: string }
-          - name: style
-            label: Color style (when no image)
-            type: select
-            options:
-              values: [cyber, acid, ice, violet, amber, pink, chrome]
-          - { name: image, label: Optional 88x31 image, type: image }
-          - { name: url, label: Optional link, type: string }
       - { name: journal_label, label: Journal tab, type: string, required: true }
       - { name: journal_heading, label: Journal heading, type: string, required: true }
       - { name: projects_label, label: Projects tab, type: string, required: true }

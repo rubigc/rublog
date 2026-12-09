@@ -8,7 +8,7 @@ const portrait = document.querySelector(".profile-picture");
 const statusText = document.querySelector(".theme-status");
 
 const STORAGE_KEY = "rublog-theme";
-const defaultHue = root.dataset.defaultHue || "194";
+const defaultHue = root.dataset.defaultHue || "274";
 const defaultBackdrop = root.dataset.defaultBackdrop || "grid";
 let avatarHue = null;
 

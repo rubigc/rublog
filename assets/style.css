@@ -9,35 +9,33 @@
    ========================================================================== */
 :root {
   color-scheme: dark;
-  --theme-hue: 194;
+  --theme-hue: 274;
 
   /* Core cyber-portal palette derived from --theme-hue */
   --workspace: hsl(var(--theme-hue) 28% 7%);
-  --frame: hsl(var(--theme-hue) 24% 11%);
+  --frame: hsl(var(--theme-hue) 25% 11.5%);
   --paper: hsl(var(--theme-hue) 22% 9.5%);
-  --surface: hsl(var(--theme-hue) 26% 14%);
+  --surface: hsl(var(--theme-hue) 26% 14.5%);
   --tint: hsl(var(--theme-hue) 44% 21%);
-  --tint-strong: hsl(var(--theme-hue) 52% 28%);
+  --tint-strong: hsl(var(--theme-hue) 50% 28%);
 
-  --ink: #e5ebf2;
-  --muted: #9da8b8;
-  --link: hsl(var(--theme-hue) 86% 74%);
-  --visited: hsl(calc(var(--theme-hue) + 56) 66% 78%);
-  --highlight: hsl(var(--theme-hue) 70% 92%);
+  --ink: #e8e5f2;
+  --muted: #a69eb8;
+  --link: hsl(var(--theme-hue) 86% 78%);
+  --visited: hsl(calc(var(--theme-hue) - 44) 70% 78%);
+  --highlight: hsl(var(--theme-hue) 74% 93%);
   --focus: var(--link);
 
-  --edge: hsl(var(--theme-hue) 42% 38%);
-  --edge-bright: hsl(var(--theme-hue) 72% 62%);
+  --edge: hsl(var(--theme-hue) 42% 40%);
+  --edge-bright: hsl(var(--theme-hue) 76% 68%);
   --rule: hsl(var(--theme-hue) 26% 26%);
-  --glow: hsl(var(--theme-hue) 85% 60% / 0.22);
+  --glow: hsl(var(--theme-hue) 85% 62% / 0.24);
   --code-fill: hsl(var(--theme-hue) 24% 13%);
-  --status-green: #69f0ae;
 
   /* Layout dimensions */
   --page-width: 980px;
-  --sidebar-width: 256px;
+  --sidebar-width: 268px;
   --gap: 14px;
-  --radius: 2px;
 
   /* Typography */
   --font-pixel: "Notebook Pixels", Consolas, monospace;
@@ -64,17 +62,17 @@ body {
 /* Selectable retro cybercore backdrops (no CRT scanlines) */
 html[data-backdrop="grid"] body {
   background-image:
-    linear-gradient(to right, hsl(var(--theme-hue) 50% 60% / 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, hsl(var(--theme-hue) 50% 60% / 0.08) 1px, transparent 1px),
-    radial-gradient(circle at 18% 0%, hsl(var(--theme-hue) 65% 32% / 0.32), transparent 52%),
-    radial-gradient(circle at 86% 100%, hsl(calc(var(--theme-hue) + 45) 50% 24% / 0.28), transparent 50%);
+    linear-gradient(to right, hsl(var(--theme-hue) 55% 65% / 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, hsl(var(--theme-hue) 55% 65% / 0.08) 1px, transparent 1px),
+    radial-gradient(circle at 18% 0%, hsl(var(--theme-hue) 62% 32% / 0.34), transparent 52%),
+    radial-gradient(circle at 86% 100%, hsl(calc(var(--theme-hue) + 36) 52% 24% / 0.28), transparent 50%);
   background-size: 24px 24px, 24px 24px, cover, cover;
   background-attachment: fixed;
 }
 
 html[data-backdrop="dots"] body {
   background-image:
-    radial-gradient(hsl(var(--theme-hue) 58% 68% / 0.18) 1px, transparent 1.2px),
+    radial-gradient(hsl(var(--theme-hue) 60% 70% / 0.18) 1px, transparent 1.2px),
     linear-gradient(145deg, hsl(var(--theme-hue) 42% 18% / 0.55), transparent 58%);
   background-size: 12px 12px, cover;
   background-attachment: fixed;
@@ -84,7 +82,7 @@ html[data-backdrop="hatch"] body {
   background-image:
     repeating-linear-gradient(
       -45deg,
-      hsl(var(--theme-hue) 45% 55% / 0.06) 0 1px,
+      hsl(var(--theme-hue) 48% 58% / 0.06) 0 1px,
       transparent 1px 10px
     ),
     radial-gradient(circle at 50% 0%, hsl(var(--theme-hue) 55% 26% / 0.34), transparent 60%);
@@ -159,90 +157,14 @@ code {
     0 14px 34px #0008;
 }
 
-/* Top utility bar */
-.portal-topbar {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 12px;
-  border-bottom: 1px solid var(--edge);
-  background: linear-gradient(90deg, var(--tint-strong), var(--frame) 65%);
-  color: var(--highlight);
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.portal-brand {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-family: var(--font-pixel);
-  font-size: 13px;
-  letter-spacing: 0.03em;
-  text-transform: none;
-}
-
-.portal-sigil {
-  color: var(--link);
-  text-shadow: 0 0 8px var(--edge-bright);
-}
-
-.portal-meta {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 1px 7px;
-  border: 1px solid hsl(150 60% 45% / 0.55);
-  background: hsl(150 45% 16% / 0.7);
-  color: var(--status-green);
-  font-size: 10.5px;
-  font-weight: bold;
-  letter-spacing: 0.06em;
-}
-
-.status-led {
-  width: 7px;
-  height: 7px;
-  background: var(--status-green);
-  box-shadow: 0 0 7px var(--status-green);
-  animation: led-pulse 2.2s steps(2, end) infinite;
-}
-
-@keyframes led-pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.4; }
-}
-
-.portal-counter {
-  padding: 1px 7px;
-  border: 1px solid var(--rule);
-  background: var(--paper);
-  color: var(--muted);
-  font-size: 10.5px;
-}
-
 /* Masthead banner */
 .masthead {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
   padding: 18px 20px 16px;
   background:
     linear-gradient(115deg, hsl(var(--theme-hue) 50% 24% / 0.58), transparent 62%),
     repeating-linear-gradient(
       90deg,
-      hsl(var(--theme-hue) 50% 60% / 0.05) 0 1px,
+      hsl(var(--theme-hue) 55% 65% / 0.05) 0 1px,
       transparent 1px 18px
     ),
     var(--frame);
@@ -275,18 +197,6 @@ code {
   margin: 6px 0 0;
   color: var(--muted);
   font-size: 12.5px;
-}
-
-.masthead-chip {
-  display: grid;
-  gap: 3px;
-  padding: 7px 10px;
-  border: 1px dashed var(--edge);
-  background: hsl(var(--theme-hue) 26% 9% / 0.72);
-  color: var(--link);
-  font-size: 10.5px;
-  letter-spacing: 0.08em;
-  text-align: right;
 }
 
 /* Main Navigation Bar */
@@ -454,6 +364,7 @@ code {
 .sidebar {
   grid-area: sidebar;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
   min-width: 0;
 }
@@ -461,13 +372,16 @@ code {
 main {
   grid-area: main;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
   min-width: 0;
 }
 
 .preview-view {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
+  min-width: 0;
   scroll-margin-top: 260px;
 }
 
@@ -475,6 +389,8 @@ main {
    Retro Y2K Window Component
    ========================================================================== */
 .window {
+  min-width: 0;
+  max-width: 100%;
   border: 1px solid var(--edge);
   background: var(--paper);
   box-shadow:
@@ -548,7 +464,7 @@ main {
 }
 
 /* ==========================================================================
-   Sidebar Widgets (Profile, Currently, Links, 88x31 Stamps, Archive)
+   Sidebar Widgets (Profile, Live GitHub Currently, Links, Archive)
    ========================================================================== */
 .profile {
   display: grid;
@@ -607,31 +523,6 @@ main {
   line-height: 1.5;
 }
 
-.profile-status-block {
-  display: grid;
-  gap: 6px;
-  padding-top: 9px;
-  border-top: 1px dashed var(--rule);
-  font-size: 12px;
-}
-
-.mood-line {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  margin: 0;
-}
-
-.meta-key {
-  padding: 1px 6px;
-  border: 1px solid var(--edge);
-  background: var(--tint);
-  color: var(--highlight);
-  font-size: 10.5px;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
 .discord-contact {
   display: flex;
   align-items: center;
@@ -641,6 +532,7 @@ main {
   border: 1px solid var(--rule);
   background: var(--frame);
   color: var(--muted);
+  font-size: 12px;
 }
 
 .discord-contact svg {
@@ -653,38 +545,85 @@ main {
   user-select: all;
 }
 
-/* Currently widget */
-.currently-list {
+/* Live GitHub "currently" widget */
+.github-body {
+  padding: 8px 10px 10px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.github-list {
   margin: 0;
-  padding: 6px 10px;
+  padding: 0;
+  list-style: none;
+  min-width: 0;
 }
 
-.currently-row {
-  display: grid;
-  grid-template-columns: 78px minmax(0, 1fr);
-  gap: 6px;
-  padding: 5px 0;
-  font-size: 12px;
+.github-item {
+  padding: 7px 0;
+  min-width: 0;
 }
 
-.currently-row + .currently-row {
+.github-item:first-child {
+  padding-top: 2px;
+}
+
+.github-item + .github-item {
   border-top: 1px dotted var(--rule);
 }
 
-.currently-row dt {
-  color: var(--link);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+.github-item-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
 }
 
-.currently-row dd {
-  margin: 0;
-  color: var(--ink);
+.github-item-head a {
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  color: var(--highlight);
+  text-decoration: none;
   overflow-wrap: anywhere;
 }
 
-/* SpaceHey-style 2-column Contact / Links box */
+.github-item-head a:hover {
+  color: var(--link);
+  text-decoration: underline;
+}
+
+.github-meta {
+  color: var(--muted);
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+
+.github-commit {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.github-state {
+  margin: 4px 0;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+.github-more {
+  margin: 8px 0 0;
+  padding-top: 7px;
+  border-top: 1px dashed var(--rule);
+  font-size: 11px;
+  text-align: right;
+}
+
+/* SpaceHey-style 2-column Links box */
 .contact-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -720,83 +659,6 @@ main {
   height: 13px;
   flex: 0 0 auto;
 }
-
-/* 88x31 Pixel Badge Wall */
-.badge-wall {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  gap: 8px;
-  padding: 12px 14px;
-}
-
-.pixel-badge {
-  display: inline-flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  width: 88px;
-  height: 31px;
-  border: 1px solid var(--edge-bright);
-  box-shadow:
-    inset 1px 1px 0 #fff3,
-    inset -1px -1px 0 #0007;
-  text-decoration: none;
-  overflow: hidden;
-  line-height: 1;
-  transition: transform 0.12s steps(2, end), filter 0.12s;
-}
-
-.pixel-badge:hover {
-  transform: translateY(-1px);
-  filter: brightness(1.15);
-}
-
-.pixel-badge.is-image {
-  padding: 0;
-  border-color: var(--edge);
-  background: #000;
-}
-
-.badge-img {
-  display: block;
-  width: 88px;
-  height: 31px;
-  image-rendering: pixelated;
-  object-fit: cover;
-}
-
-.badge-main {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  flex: 1 1 auto;
-  font-family: var(--font-pixel);
-  font-size: 9.5px;
-  letter-spacing: 0.04em;
-  color: #fff;
-  text-shadow: 1px 1px 0 #000a;
-}
-
-.badge-sub {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  padding: 2px 0;
-  background: #0b0e13cc;
-  font-family: var(--font-body);
-  font-size: 8.5px;
-  letter-spacing: 0.08em;
-  color: #dbe7f5;
-}
-
-.badge-cyber  { background: linear-gradient(180deg, var(--tint-strong), var(--frame)); border-color: var(--edge-bright); }
-.badge-acid   { background: linear-gradient(180deg, #2d7a2d, #132c15); border-color: #79f26b; }
-.badge-ice    { background: linear-gradient(180deg, #1b6b8f, #0d2333); border-color: #7ce6ff; }
-.badge-violet { background: linear-gradient(180deg, #5f2d8c, #1f1033); border-color: #c78cff; }
-.badge-amber  { background: linear-gradient(180deg, #8f5314, #2e1a08); border-color: #ffc86b; }
-.badge-pink   { background: linear-gradient(180deg, #962666, #300c22); border-color: #ff82c8; }
-.badge-chrome { background: linear-gradient(180deg, #5e6b7a, #242b33); border-color: #c4d1e0; }
 
 /* Archive widget */
 .archive-body {
@@ -864,29 +726,8 @@ main {
   font-size: 11px;
 }
 
-/* Empty states */
-.empty-panel {
-  padding: 18px 16px;
-  border: 1px dashed var(--edge);
-  background:
-    repeating-linear-gradient(
-      -45deg,
-      hsl(var(--theme-hue) 40% 50% / 0.04) 0 6px,
-      transparent 6px 12px
-    ),
-    var(--frame);
-  text-align: left;
-}
-
-.empty-title {
-  margin: 0 0 6px;
-  color: var(--link);
-  font-family: var(--font-pixel);
-  font-size: 15px;
-}
-
-.empty-panel p:last-child {
-  margin: 0;
+.empty-note {
+  margin: 4px 0;
   color: var(--muted);
   font-size: 12.5px;
 }
@@ -1161,10 +1002,6 @@ main {
 
   .masthead h1 {
     font-size: 32px;
-  }
-
-  .masthead-chip {
-    display: none;
   }
 }
 

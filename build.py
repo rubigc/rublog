@@ -23,7 +23,6 @@ CONTACT_ICONS = {
     "star": '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2 9.8 6l4.2.4-3.2 2.8 1 4.2L8 11.2 4.2 13.4l1-4.2L2 6.4 6.2 6z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>',
 }
 
-BADGE_STYLES = {"cyber", "acid", "ice", "violet", "amber", "pink", "chrome"}
 BACKDROPS = {"grid", "dots", "hatch", "clean"}
 
 
@@ -78,8 +77,8 @@ def render_bulletin(bulletin):
     if not (title or message or tags):
         return ""
     tag_pills = "".join(f'<span class="tag-pill">#{t}</span>' for t in tags)
-    tags_html = f'<div class="tag-row" aria-label="Interests">{tag_pills}</div>' if tag_pills else ""
-    title_text = title or "bulletin.txt"
+    tags_html = f'<div class="tag-row" aria-label="Tags">{tag_pills}</div>' if tag_pills else ""
+    title_text = title or "about"
     body_html = f"<p>{message}</p>" if message else ""
     return (
         '<section class="window bulletin-window" aria-labelledby="bulletin-heading">'
@@ -107,7 +106,7 @@ def render_contact_box(links):
     return (
         '<section class="window sidebar-window" aria-labelledby="contact-heading">'
         '<div class="window-bar">'
-        '<span class="window-title" id="contact-heading">links &amp; nav</span>'
+        '<span class="window-title" id="contact-heading">links</span>'
         '<span class="window-controls" aria-hidden="true"><span>_</span><span>&times;</span></span>'
         '</div>'
         f'<ul class="contact-grid">{"".join(items)}</ul>'
@@ -115,59 +114,25 @@ def render_contact_box(links):
     )
 
 
-def render_currently_box(entries):
-    rows = []
-    for entry in entries or []:
-        label = escape((entry.get("label") or "").strip())
-        value = escape((entry.get("value") or "").strip())
-        if not (label and value):
-            continue
-        rows.append(f'<div class="currently-row"><dt>{label}</dt><dd>{value}</dd></div>')
-    if not rows:
+def render_github_widget(username, limit):
+    user = (username or "").strip()
+    if not user or not re.fullmatch(r"[A-Za-z0-9-]+", user):
         return ""
+    try:
+        count = max(1, min(8, int(limit or 4)))
+    except (TypeError, ValueError):
+        count = 4
+    safe_user = escape(user, quote=True)
     return (
-        '<section class="window sidebar-window" aria-labelledby="currently-heading">'
+        f'<section class="window sidebar-window github-window" data-github-user="{safe_user}" data-github-limit="{count}" aria-labelledby="currently-heading">'
         '<div class="window-bar">'
-        '<span class="window-title" id="currently-heading">currently.log</span>'
+        '<span class="window-title" id="currently-heading">currently</span>'
         '<span class="window-controls" aria-hidden="true"><span>_</span><span>&times;</span></span>'
         '</div>'
-        f'<dl class="currently-list">{"".join(rows)}</dl>'
-        '</section>'
-    )
-
-
-def render_badges_box(badges):
-    items = []
-    for badge in badges or []:
-        image = safe_url(badge.get("image"))
-        url = safe_url(badge.get("url"))
-        label = escape((badge.get("label") or "").strip())
-        sub = escape((badge.get("sub") or "").strip())
-        style = (badge.get("style") or "cyber").strip().lower()
-        if style not in BADGE_STYLES:
-            style = "cyber"
-        if image:
-            inner = f'<img class="badge-img" src="{image}" alt="{label or "88x31 badge"}" width="88" height="31">'
-            cls = "pixel-badge is-image"
-        elif label:
-            sub_html = f'<span class="badge-sub">{sub}</span>' if sub else ""
-            inner = f'<span class="badge-main">{label}</span>{sub_html}'
-            cls = f"pixel-badge badge-{style}"
-        else:
-            continue
-        if url:
-            items.append(f'<a class="{cls}" href="{url}"{external_attrs(url)}>{inner}</a>')
-        else:
-            items.append(f'<span class="{cls}">{inner}</span>')
-    if not items:
-        return ""
-    return (
-        '<section class="window stamps-window" aria-labelledby="badges-heading">'
-        '<div class="window-bar">'
-        '<span class="window-title" id="badges-heading"><span class="px-dot" aria-hidden="true"></span>88x31 stamps</span>'
-        '<span class="window-controls" aria-hidden="true"><span>_</span><span>&#9633;</span><span>&times;</span></span>'
+        '<div class="window-body github-body">'
+        f'<div class="github-feed" aria-live="polite"><p class="github-state">loading github activity&hellip;</p></div>'
+        f'<p class="github-more"><a href="https://github.com/{safe_user}" target="_blank" rel="noopener noreferrer">github.com/{safe_user} &raquo;</a></p>'
         '</div>'
-        f'<div class="badge-wall">{"".join(items)}</div>'
         '</section>'
     )
 
@@ -233,14 +198,14 @@ def journal(posts, journal_label):
 def build():
     homepage = ROOT / "index.html"
     settings = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
-    complex_keys = {"footer_links", "bulletin", "contact_links", "currently", "badges"}
+    complex_keys = {"footer_links", "bulletin", "contact_links"}
     fields = {k: escape(str(v or "")) for k, v in settings.items() if k not in complex_keys}
 
     # Defaults for theme hue and backdrop pattern
     try:
-        hue = int(settings.get("theme_hue", 194)) % 360
+        hue = int(settings.get("theme_hue", 274)) % 360
     except (TypeError, ValueError):
-        hue = 194
+        hue = 274
     backdrop = str(settings.get("backdrop", "grid")).strip().lower()
     if backdrop not in BACKDROPS:
         backdrop = "grid"
@@ -250,25 +215,30 @@ def build():
     avatar = safe_url(settings.get("avatar"))
     fields["avatar_image"] = f'<img src="{avatar}" alt="">' if avatar else ""
 
-    status_text = fields.get("status", "").strip()
-    fields["status_badge"] = (
-        f'<span class="status-pill"><span class="status-led" aria-hidden="true"></span>{status_text}</span>'
-        if status_text
-        else ""
-    )
-    mood_text = fields.get("mood", "").strip()
-    fields["mood_line"] = (
-        f'<p class="mood-line"><span class="meta-key">mood</span> <span>{mood_text}</span></p>'
-        if mood_text
-        else ""
-    )
+    tagline_text = fields.get("tagline", "").strip()
+    fields["tagline_html"] = f'<p class="tagline">{tagline_text}</p>' if tagline_text else ""
+
     handle_text = fields.get("handle", "").strip()
     fields["handle_line"] = f'<span class="profile-handle">{handle_text}</span>' if handle_text else ""
 
+    bio_text = fields.get("bio", "").strip()
+    fields["bio_html"] = f'<p class="profile-bio">{bio_text}</p>' if bio_text else ""
+
+    discord_text = fields.get("discord", "").strip()
+    fields["discord_html"] = (
+        '<p class="discord-contact">'
+        '<svg width="17" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">'
+        '<path d="M20.3 4.4a19 19 0 0 0-4.6-1.5l-.6 1.2a18 18 0 0 0-6.2 0l-.6-1.2a19 19 0 0 0-4.6 1.5C.9 8.6.1 12.7.5 16.8a19 19 0 0 0 5.6 2.9l1.2-1.9-1.8-.9.4-.3a14 14 0 0 0 12.2 0l.4.3-1.8.9 1.2 1.9a19 19 0 0 0 5.6-2.9c.5-4.8-.8-8.8-3.2-12.4ZM8.3 14.9c-1.1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 2 1 2 2.2-.9 2.2-2 2.2Zm7.4 0c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2Z"/>'
+        '</svg>'
+        f'<span>Discord <strong>{discord_text}</strong></span>'
+        '</p>'
+        if discord_text
+        else ""
+    )
+
     fields["bulletin_widget"] = render_bulletin(settings.get("bulletin"))
     fields["contact_widget"] = render_contact_box(settings.get("contact_links"))
-    fields["currently_widget"] = render_currently_box(settings.get("currently"))
-    fields["badges_widget"] = render_badges_box(settings.get("badges"))
+    fields["github_widget"] = render_github_widget(settings.get("github"), settings.get("github_limit", 4))
 
     fields["footer_nav"] = " &middot; ".join(
         f'<a href="{safe_url(link["url"])}"{external_attrs(safe_url(link["url"]))}>{escape(link["label"])}</a>'
@@ -282,7 +252,6 @@ def build():
         reverse=True,
     )
     fields.update(journal(posts, fields["journal_label"]))
-    fields["post_count"] = f'{len(posts)} {"entry" if len(posts) == 1 else "entries"}'
 
     views = ["journal", "projects", *(p["slug"] for p in posts)]
     fields["skip_links"] = "\n".join(f'<a class="skip-link" href="#{v}">Skip to content</a>' for v in views)
@@ -291,22 +260,12 @@ def build():
     )
 
     sections = json.loads((ROOT / "projects.json").read_text(encoding="utf-8")).get("sections", [])
-    fields["project_sections"] = "\n".join(map(section, sections)) or (
-        '<div class="empty-panel">'
-        '<p class="empty-title">// project bay empty</p>'
-        '<p>Add featured grids, lists, or notes in <code>projects.json</code> or via Pages CMS.</p>'
-        '</div>'
-    )
+    fields["project_sections"] = "\n".join(map(section, sections)) or '<p class="empty-note">No projects yet.</p>'
 
     fields["archive_hidden"] = "" if posts else "hidden"
     fields["archive_link"] = f'<a class="jump-link" href="#archive">{fields["archive_label"]}</a>' if posts else ""
     if not posts:
-        fields["journal_rows"] = (
-            '<div class="empty-panel">'
-            '<p class="empty-title">// no journal logs yet</p>'
-            '<p>Drop a Markdown file into <code>posts/</code> or publish from Pages CMS to log your first entry.</p>'
-            '</div>'
-        )
+        fields["journal_rows"] = '<p class="empty-note">No entries yet.</p>'
         fields["archive_rows"] = ""
 
     html = Template((ROOT / "template.html").read_text(encoding="utf-8")).substitute(fields)

@@ -6,15 +6,14 @@ All site content lives in simple JSON and Markdown files. You can edit them dire
 
 | What you want to edit | In Pages CMS | By hand |
 | --- | --- | --- |
-| Site title, tagline, bio, handle, status, mood, Discord, avatar, default theme hue & backdrop | **Site and profile** | Edit matching fields in `site.json` |
-| Welcome bulletin box & interest tags | **Site and profile → Welcome bulletin box** | Edit `bulletin` in `site.json` (leave empty to hide) |
-| `currently.log` sidebar widget | **Site and profile → Currently widget** | Edit the `currently` list in `site.json` |
-| `links & nav` 2-column sidebar box | **Site and profile → Sidebar links** | Edit `contact_links` in `site.json` |
-| `88x31 stamps` wall | **Site and profile → 88x31 pixel stamps** | Edit `badges` in `site.json` (built-in pixel stamps or custom 88×31 images in `media/`) |
+| Site title, tagline, profile name, handle, bio, Discord, avatar, default theme hue & backdrop | **Site and profile** | Edit matching fields in `site.json` (leave `tagline`, `handle`, or `bio` empty to hide them) |
+| Live GitHub `currently` widget | **Site and profile → GitHub username / repo count** | Edit `github` and `github_limit` in `site.json` (leave `github` empty to hide) |
+| Optional intro / bulletin box | **Site and profile → Optional intro box** | Fill in `bulletin` in `site.json` (hidden while empty) |
+| `links` sidebar box | **Site and profile → Sidebar links** | Edit `contact_links` in `site.json` |
 | Journal posts & screenshots | **Journal posts** | Add `.md` files in `posts/` and images in `media/` |
 | Projects page blocks | **Projects** | Edit `sections` in `projects.json` |
 | Quick CSS tweaks | Edit in repo | Add overrides to `assets/custom.css` |
-| Core theme & window structure | Edit in repo | `assets/style.css`, `template.html`, `build.py`, `assets/theme.js` |
+| Core theme & window structure | Edit in repo | `assets/style.css`, `template.html`, `build.py`, `assets/theme.js`, `assets/github.js` |
 
 ## Preview edits locally
 
@@ -33,52 +32,40 @@ Start-Process .\index.html
 
 Each build regenerates both `index.html` (for direct local preview) and `dist/` (for hosting).
 
-## Customizing widgets & 88×31 stamps
+## Live GitHub `currently` widget
 
-Every sidebar widget and the welcome bulletin are optional — removing all items from a list in `site.json` hides that window automatically.
+`assets/github.js` fetches your most recently pushed public repositories and their latest commit messages directly from GitHub's REST API in the visitor's browser (cached for 15 minutes in `localStorage` to stay well under rate limits). Pushing a commit to a public repo updates the widget automatically without rebuilding the site.
 
-### Built-in & image 88×31 stamps
+- Set `"github"` in `site.json` to your GitHub username (or `""` to hide the widget).
+- Set `"github_limit"` (`1`–`8`) to choose how many repositories to list.
+- Because it runs client-side without an embedded token, only **public** repositories appear.
 
-Each item in `badges` supports either a styled text badge or an actual 88×31 image (PNG/GIF) placed in `media/`:
+## Default theme & custom CSS
 
-```json
-{ "label": "RUBLOG", "sub": "v1.0", "style": "cyber" }
-```
-
-Available built-in styles: `cyber`, `acid`, `ice`, `violet`, `amber`, `pink`, `chrome`.
-
-To use a real 88×31 GIF or PNG:
-
-```json
-{ "label": "My stamp", "image": "media/my-stamp.gif", "url": "https://example.com" }
-```
-
-### Default theme & custom CSS
-
-- Set `"theme_hue"` (`0`–`359`) and `"backdrop"` (`"grid"`, `"dots"`, `"hatch"`, or `"clean"`) in `site.json` to choose the default site look.
+- Set `"theme_hue"` (`0`–`359`, default `274` for purple) and `"backdrop"` (`"grid"`, `"dots"`, `"hatch"`, or `"clean"`) in `site.json`.
 - Visitors can also preview other palettes, backdrops, or test an avatar color live from the **+ Customize** menu.
 - Put your own CSS tweaks in `assets/custom.css` — it loads right after `assets/style.css` so your overrides stay separate from the core stylesheet.
 
 ## Write a journal entry
 
-Create a Markdown file in `posts/`, e.g. `posts/2026-12-09-hello-rublog.md`. Its filename becomes its permalink (`#2026-12-09-hello-rublog`).
+Create a Markdown file in `posts/`, e.g. `posts/2026-12-09-first-post.md`. Its filename becomes its permalink (`#2026-12-09-first-post`).
 
 ```markdown
 ---
-title: Setting up rublog
+title: First post
 date: '2026-12-09'
-summary: First notes on the new retro cyber-portal layout.
-category: Meta
+summary: Short summary for the journal list.
+category: Notes
 ---
 
-Welcome to the new journal!
+Write your entry here in Markdown.
 
 ### Screenshots
 
-![Portal screenshot](media/example.png)
+![Example screenshot](media/example.png)
 ```
 
-Entries sort automatically by date (newest first), and the monthly **Archive** window appears in the sidebar as soon as your first post is published.
+Entries sort automatically by date (newest first), and the monthly **Archive** window appears in the sidebar once you have at least one post.
 
 ## Arrange Projects
 
@@ -89,7 +76,7 @@ Edit `projects.json` (or use **Projects** in Pages CMS) with any mix of `text`, 
   "sections": [
     {
       "_block": "text",
-      "body": "Small tools, experiments, and web things I'm building."
+      "body": "Things I'm building."
     },
     {
       "_block": "featured",
@@ -98,7 +85,7 @@ Edit `projects.json` (or use **Projects** in Pages CMS) with any mix of `text`, 
         {
           "title": "rublog",
           "tag": "web",
-          "description": "My Y2K cyber-portal blog & project site.",
+          "description": "My personal blog and project portal.",
           "url": "https://github.com/rubigc/rublog"
         }
       ]
